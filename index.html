@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adult Nursing I Exam Hub — Mr. Mahmoud Ali</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-grad: radial-gradient(circle at 18% 0%, #172554 0%, #0b1120 46%, #070b14 100%);
+      --card: #111827;
+      --card-2: #0f172a;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.3);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --muted-2: #64748b;
+      --header-bg: rgba(11, 17, 32, 0.78);
+      --pill-bg: #11192e;
+      --opt-bg: #0f172a;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --ar-bg: rgba(99, 102, 241, 0.11);
+      --ar-border: rgba(129, 140, 248, 0.25);
+      --ar-text: #c7d2fe;
+    }
+
+    html.light {
+      --bg: #f1f5f9;
+      --bg-grad: radial-gradient(circle at 18% 0%, #dbeafe 0%, #f1f5f9 50%, #e2e8f0 100%);
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.2);
+      --text: #0f172a;
+      --muted: #475569;
+      --muted-2: #64748b;
+      --header-bg: rgba(255, 255, 255, 0.82);
+      --pill-bg: #e2e8f0;
+      --opt-bg: #f8fafc;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --ar-bg: rgba(79, 70, 229, 0.08);
+      --ar-border: rgba(79, 70, 229, 0.22);
+      --ar-text: #3730a3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Cairo", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+      background: var(--bg-grad);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input { font-family: inherit; }
+    button { cursor: pointer; }
+
+    /* Top Sticky Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .icon-btn:hover { border-color: #60a5fa; transform: translateY(-1px); }
+    .icon-btn.circle { width: 36px; padding: 0; font-size: 15px; }
+    .icon-btn.active {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(148, 163, 184, 0.15);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6, #10b981);
+      transition: width .28s ease;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 26px 16px 60px;
+    }
+
+    /* Animated Brand Badge */
+    @keyframes aurora {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .brand-frame {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 999px;
+      background: linear-gradient(110deg, #3b82f6, #8b5cf6, #ec4899, #10b981, #3b82f6);
+      background-size: 300% 300%;
+      animation: aurora 5s ease infinite;
+      box-shadow: 0 0 24px rgba(99, 102, 241, 0.32);
+    }
+    .brand-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: var(--card);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .brand-name {
+      background: linear-gradient(90deg, #60a5fa, #c084fc, #34d399, #60a5fa);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 4s linear infinite;
+    }
+    html.light .brand-name {
+      background: linear-gradient(90deg, #1d4ed8, #7c3aed, #059669, #1d4ed8);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #60a5fa, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.15;
+    }
+    html.light .hero-title {
+      background: linear-gradient(90deg, #1d4ed8, #4f46e5, #7c3aed);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      max-width: 600px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Controls Bar */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .seg-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      width: 100%;
+      max-width: 480px;
+      padding: 6px;
+      border-radius: 16px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all .18s ease;
+    }
+    .seg-btn.active {
+      background: #2563eb;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .pill-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+    }
+    .pill-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      transition: all .15s ease;
+    }
+    .pill-btn.active {
+      background: #2563eb;
+      color: #fff;
+    }
+    .shuffle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+    .shuffle-label input { width: 15px; height: 15px; accent-color: #2563eb; }
+
+    /* Deck Cards Grid */
+    .deck-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .deck-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .deck-grid { grid-template-columns: repeat(3, 1fr); }
+      .deck-card.span-wide { grid-column: span 3; }
+    }
+    .deck-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      padding: 22px 20px 20px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      color: var(--text);
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .deck-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+    .accent-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+    .deck-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .deck-icon { font-size: 28px; line-height: 1; }
+    .deck-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text);
+    }
+    .deck-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .deck-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      flex: 1;
+    }
+    .deck-cta {
+      margin-top: 16px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Arabic Translation Block */
+    .ar-block {
+      direction: rtl;
+      text-align: right;
+      font-family: "Cairo", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+      background: var(--ar-bg);
+      border: 1px solid var(--ar-border);
+      color: var(--ar-text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    body.hide-ar .ar-block { display: none !important; }
+
+    /* Quiz / Slide Card */
+    .slide-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeUp .2s ease-out;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(59, 130, 246, 0.14);
+      color: #60a5fa;
+    }
+    html.light .chip { color: #1d4ed8; }
+    .chip.gray { background: rgba(148, 163, 184, 0.14); color: var(--muted); }
+    .chip.green { background: rgba(16, 185, 129, 0.14); color: #34d399; }
+    html.light .chip.green { color: #047857; }
+    .chip.red { background: rgba(244, 63, 94, 0.14); color: #fb7185; }
+    html.light .chip.red { color: #be123c; }
+    .chip.amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+    html.light .chip.amber { color: #b45309; }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    @media (min-width: 640px) {
+      .q-card { padding: 30px 28px; }
+    }
+    .q-text {
+      font-size: clamp(16px, 2.6vw, 20px);
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    /* Options */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 15px;
+      border: 2px solid var(--border);
+      background: var(--opt-bg);
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 600;
+      transition: border-color .15s ease, background .15s ease, transform .1s ease;
+    }
+    .opt-btn:hover { border-color: rgba(59, 130, 246, 0.65); }
+    .opt-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .opt-key {
+      width: 28px; height: 28px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+    }
+    .opt-btn.selected {
+      border-color: #3b82f6;
+      background: rgba(59, 130, 246, 0.14);
+    }
+    .opt-btn.correct {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.14);
+    }
+    .opt-btn.wrong {
+      border-color: #f43f5e;
+      background: rgba(244, 63, 94, 0.14);
+    }
+
+    /* Explanation Box */
+    .note-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: var(--text);
+    }
+    .answer-panel {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .answer-panel ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    /* Action Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 13px;
+      border: 1px solid transparent;
+      font-size: 13.5px;
+      font-weight: 800;
+      transition: opacity .15s ease, transform .1s ease, background .15s ease;
+    }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: #1d4ed8; }
+    .btn-success { background: #10b981; color: #fff; }
+    .btn-danger { background: #f43f5e; color: #fff; }
+    .btn-ghost {
+      background: var(--card-2);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .grade-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Question Jump Strip */
+    .dots {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 2px 8px;
+    }
+    .dot {
+      width: 32px; height: 32px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .dot.ok { background: #10b981; color: #fff; border-color: transparent; }
+    .dot.bad { background: #f43f5e; color: #fff; border-color: transparent; }
+    .dot.ans { background: #3b82f6; color: #fff; border-color: transparent; }
+    .dot.cur { outline: 2px solid #60a5fa; outline-offset: 2px; }
+
+    /* Summary & Weak Spots */
+    .stat-ring {
+      width: 116px; height: 116px;
+      margin: 0 auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stat-ring-text {
+      position: absolute;
+      text-align: center;
+    }
+    .stat-bar-row { display: flex; flex-direction: column; gap: 5px; }
+    .stat-bar-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; }
+    .stat-bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+      overflow: hidden;
+    }
+    .stat-bar-fill { height: 100%; border-radius: 999px; }
+
+    .mini-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 18px 16px 34px;
+      font-size: 12px;
+      color: var(--muted-2);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+      display: none;
+    }
+    .toast.show { display: block; animation: fadeUp .18s ease-out; }
+
+    /* Arabic sub-lines inside options & explanations */
+    .opt-ar-sub {
+      direction: rtl;
+      text-align: right;
+      font-family: "Cairo", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ar-text);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+    body.hide-ar .opt-ar-sub { display: none !important; }
+    .note-box .ar-block {
+      margin-top: 8px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+    }
+    .answer-panel .ar-block {
+      margin-top: 6px;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+    .opt-text-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Square Question Number Grid below exam */
+    .dots {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)) !important;
+      gap: 7px !important;
+      overflow-x: visible !important;
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 12px !important;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .dots::-webkit-scrollbar { width: 6px; }
+    .dots::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
+    .dot {
+      width: 100% !important;
+      height: 36px !important;
+      border-radius: 8px !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-under-dots {
+      display: flex;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="hide-ar">
+
+  <!-- Sticky Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="top-left" id="topLeft"></div>
+      <div class="top-right">
+        <button type="button" id="arToggleBtn" class="icon-btn" title="Show/Hide Arabic translation">
+          <span id="arToggleLabel">AR / EN</span>
+        </button>
+        <button type="button" id="themeToggleBtn" class="icon-btn circle" title="Toggle light/dark theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+    </div>
+    <div id="progressWrap" class="progress-track hidden">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div id="appRoot"></div>
+  </main>
+
+  <footer>
+    Built for <strong>Mr. Mahmoud Ali</strong> · Verified from Mid 2025, Final 2024, Final 2025 &amp; Final 2026 PDFs · Works 100% Offline
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+<script>
+// =========================================================================
+// VERIFIED QUESTION BANK (Mid 2025, Final 2024, Final 2025 & Final 2026)
+// Zero external dependencies. Exact Arabic translations for every item.
+// =========================================================================
+
+const MCQ_BANK = [
+  // --- MIDTERM 2025 (20 MCQs) ---
+  {
+    id: "m1", src: "Mid 2025", topic: "Heart Failure", type: "mcq",
+    q: "Which term refers to damage of the heart muscle due to inadequate blood flow?",
+    ar: "أي مصطلح يشير إلى تلف عضلة القلب بسبب عدم كفاية تدفق الدم؟",
+    options: ["Non-ischemic cardiomyopathy", "Hypertrophic cardiomyopathy", "Ischemic cardiomyopathy", "Cardioplegia"],
+    answer: 2,
+    note: "Ischemic cardiomyopathy describes myocardial damage from coronary ischemia.",
+    optionsAr: ["اعتلال عضلة القلب غير الإقفاري", "اعتلال عضلة القلب الضخامي", "اعتلال عضلة القلب الإقفاري", "شلل القلب"],
+    noteAr: "اعتلال عضلة القلب الإقفاري يصف تلف عضلة القلب الناتج عن نقص تروية الشرايين التاجية."
+  },
+  {
+    id: "m2", src: "Mid 2025", topic: "Heart Failure", type: "mcq",
+    q: "Which of the following may cause heart failure?",
+    ar: "أي مما يلي قد يسبب هبوط (فشل) القلب؟",
+    options: ["Bronchial asthma", "Untreated hypertension", "Stroke", "Diabetes"],
+    answer: 1,
+    note: "Untreated hypertension is listed among causes of myocardial dysfunction and HF (Book p. 61).",
+    optionsAr: ["الربو الشعبي", "ارتفاع ضغط الدم غير المعالج", "السكتة الدماغية", "داء السكري"],
+    noteAr: "ارتفاع ضغط الدم غير المعالج مُدرج ضمن أسباب خلل عضلة القلب وفشل القلب (الكتاب ص 61)."
+  },
+  {
+    id: "m3", src: "Mid 2025", topic: "Heart Failure", type: "mcq",
+    q: "Which of the following is NOT a symptom of heart failure?",
+    ar: "أي مما يلي ليس من أعراض هبوط القلب؟",
+    options: ["Shortness of breath", "Warm hands", "Reduced urinary output", "Edema"],
+    answer: 1,
+    note: "Poor perfusion in HF causes cool extremities, not warm hands (Book p. 62).",
+    optionsAr: ["ضيق التنفس", "دفء اليدين", "انخفاض كمية البول", "الوذمة (التورم)"],
+    noteAr: "ضعف التروية في فشل القلب يسبب برودة الأطراف وليس دفء اليدين (الكتاب ص 62)."
+  },
+  {
+    id: "m4", src: "Mid 2025", topic: "Heart Failure", type: "mcq",
+    q: "Which of the following conditions is most closely associated with weight gain, nausea, and a decrease in urine output?",
+    ar: "أي حالة ترتبط بشكل وثيق بزيادة الوزن والغثيان ونقص كمية البول؟",
+    options: ["Angina pectoris", "Cardiomyopathy", "Left-sided heart failure", "Right-sided heart failure"],
+    answer: 3,
+    note: "Right-sided HF causes systemic venous congestion, fluid retention, weight gain, nausea, and oliguria.",
+    optionsAr: ["الذبحة الصدرية", "اعتلال عضلة القلب", "هبوط القلب الأيسر", "هبوط القلب الأيمن"],
+    noteAr: "هبوط القلب الأيمن يسبب احتقاناً وريدياً جهازياً، احتباس سوائل، زيادة وزن، غثيان، وقلة بول."
+  },
+  {
+    id: "m5", src: "Mid 2025", topic: "Heart Failure", type: "mcq",
+    q: "One of the biggest problems people with heart failure have is excess sodium consumption. Which food had the highest sodium content?",
+    ar: "من أكبر مشاكل مرضى هبوط القلب زيادة تناول الصوديوم. أي طعام يحتوي على أعلى نسبة صوديوم؟",
+    options: ["One teaspoon baking soda", "A teaspoon of salt", "A saltine cracker", "3 oz of Canadian bacon"],
+    answer: 1,
+    note: "A teaspoon of table salt contains the highest sodium content among the listed choices.",
+    optionsAr: ["ملعقة صغيرة من بيكربونات الصوديوم", "ملعقة صغيرة من الملح", "بسكويت مملح", "3 أونصات من اللحم المقدد"],
+    noteAr: "ملعقة صغيرة من ملح الطعام تحتوي على أعلى نسبة صوديوم بين الخيارات المذكورة."
+  },
+  {
+    id: "m6", src: "Mid 2025", topic: "Heart Failure", type: "mcq",
+    q: "You listen to the heart of a 50-year-old patient and hear an S3 sound. What is the likely diagnosis?",
+    ar: "عند سماع قلب مريض عمره 50 سنة، سمعت صوت القلب الثالث (S3). ما التشخيص المحتمل؟",
+    options: ["Patent ductus arteriosus", "Aortic stenosis", "Mitral stenosis", "Heart failure"],
+    answer: 3,
+    note: "An S3 gallop in an adult indicates ventricular volume overload and heart failure.",
+    optionsAr: ["القناة الشريانية السالكة", "تضيق الصمام الأورطي", "تضيق الصمام الميترالي", "هبوط القلب"],
+    noteAr: "صوت القلب الثالث (S3) في البالغين يشير إلى زيادة حجم السوائل بالبطين وهبوط القلب."
+  },
+  {
+    id: "m7", src: "Mid 2025", topic: "Angina Pectoris", type: "mcq",
+    q: "When a patient with angina experiences chest pain more frequently even at rest, for a longer period, and with less stress, which type is described?",
+    ar: "عندما يزداد تكرار ألم الصدر حتى أثناء الراحة ولمدة أطول وبمجهود أقل، ما نوع الذبحة الصدرية؟",
+    options: ["Unstable angina", "Intractable angina", "Variant angina", "Refractory angina"],
+    answer: 0,
+    note: "Unstable angina increases in frequency/severity and may occur at rest (Book p. 54).",
+    optionsAr: ["الذبحة الصدرية غير المستقرة", "الذبحة الصدرية المستعصية", "الذبحة الصدرية المتغيرة", "الذبحة الصدرية المقاومة للعلاج"],
+    noteAr: "الذبحة غير المستقرة تزداد تكراراً وشدة وقد تحدث أثناء الراحة (الكتاب ص 54)."
+  },
+  {
+    id: "m8", src: "Mid 2025", topic: "Angina Pectoris", type: "mcq",
+    q: "What is the drug therapy target for angina treatment?",
+    ar: "ما هو الهدف من العلاج الدوائي للذبحة الصدرية؟",
+    options: ["Decrease heart rate", "Increase activation of RAAS system", "Increase cardiac output; decrease body fluid volume", "Improve myocardial perfusion; reduce metabolic demand"],
+    answer: 3,
+    note: "Goals: decrease myocardial oxygen demand and increase oxygen supply (Book p. 55).",
+    optionsAr: ["تقليل معدل ضربات القلب", "زيادة تنشيط نظام الرينين-أنجيوتنسين", "زيادة النتاج القلبي وتقليل حجم سوائل الجسم", "تحسين تروية عضلة القلب وتقليل الطلب الأيضي"],
+    noteAr: "الأهداف: تقليل طلب عضلة القلب للأكسجين وزيادة إمداد الأكسجين (الكتاب ص 55)."
+  },
+  {
+    id: "m9", src: "Mid 2025", topic: "Angina Pectoris", type: "mcq",
+    q: "Stable angina is characterized by which of the following?",
+    ar: "بماذا تتميز الذبحة الصدرية المستقرة (Stable angina)؟",
+    options: ["Attacks which occur at rest", "Is relieved by Nitroglycerin", "Is often a prelude to myocardial infarction", "Attacks with increasing frequency and intensity"],
+    answer: 1,
+    note: "Stable angina is predictable on exertion and relieved by rest and/or nitroglycerin (Book p. 54).",
+    optionsAr: ["نوبات تحدث أثناء الراحة", "تخف باستخدام النيتروجليسرين", "غالباً ما تكون مقدمة لاحتشاء عضلة القلب", "نوبات تزداد تكراراً وشدة"],
+    noteAr: "الذبحة المستقرة متوقعة مع المجهود وتخف بالراحة و/أو النيتروجليسرين (الكتاب ص 54)."
+  },
+  {
+    id: "m10", src: "Mid 2025", topic: "Angina Pectoris", type: "mcq",
+    q: "A patient with stable angina is more likely to experience chest pain when the heart needs extra oxygen. During which situation does this occur?",
+    ar: "تحدث آلام الذبحة المستقرة عندما يحتاج القلب لأكسجين إضافي. في أي من الحالات التالية يحدث ذلك؟",
+    options: ["Smoking a cigarette", "Eating and digesting a heavy meal", "Running up the stairs or other physical activity", "All of them"],
+    answer: 3,
+    note: "Exertion, smoking, and heavy meals all increase myocardial oxygen demand.",
+    optionsAr: ["تدخين سيجارة", "تناول وهضم وجبة ثقيلة", "صعود السلم جرياً أو أي نشاط بدني آخر", "جميع ما سبق"],
+    noteAr: "المجهود، التدخين، والوجبات الثقيلة كلها تزيد من طلب عضلة القلب للأكسجين."
+  },
+  {
+    id: "m11", src: "Mid 2025", topic: "Hypertension", type: "mcq",
+    q: "High blood pressure is the main cause of which of the following conditions?",
+    ar: "ارتفاع ضغط الدم هو السبب الرئيسي لأي من الحالات التالية؟",
+    options: ["Cancer", "Stroke", "Diabetes", "Congestive heart failure"],
+    answer: 1,
+    note: "Stroke is a major complication of hypertension (Book p. 52).",
+    optionsAr: ["السرطان", "السكتة الدماغية", "داء السكري", "هبوط القلب الاحتقاني"],
+    noteAr: "السكتة الدماغية من المضاعفات الرئيسية لارتفاع ضغط الدم (الكتاب ص 52)."
+  },
+  {
+    id: "m12", src: "Mid 2025", topic: "Hypertension", type: "mcq",
+    q: "The nurse is teaching a class on essential arterial hypertension. Which modifiable risk factors would the nurse include?",
+    ar: "عند التثقيف حول ارتفاع ضغط الدم الأساسي، أي من عوامل الخطر القابلة للتعديل تُدرجها الممرضة؟",
+    options: ["Retinopathy and nephropathy", "Sedentary lifestyle and smoking cessation", "Family history", "Gender and age susceptibility"],
+    answer: 1,
+    note: "Sedentary lifestyle and tobacco use are modifiable risk factors (Book pp. 48–49).",
+    optionsAr: ["اعتلال الشبكية واعتلال الكلى", "نمط الحياة الخامل والإقلاع عن التدخين", "التاريخ العائلي", "القابلية حسب الجنس والعمر"],
+    noteAr: "نمط الحياة الخامل وتعاطي التبغ من عوامل الخطر القابلة للتعديل (الكتاب ص 48–49)."
+  },
+  {
+    id: "m13", src: "Mid 2025", topic: "Hypertension", type: "mcq",
+    q: "A client has been diagnosed with hypertension. Which of the following is the priority nursing diagnosis?",
+    ar: "مريض شُخص بارتفاع ضغط الدم. أي تشخيص تمريضي له الأولوية؟",
+    options: ["Ineffective health maintenance", "Impaired skin integrity", "Deficient fluid volume", "Pain"],
+    answer: 0,
+    note: "Lifestyle modification and adherence teaching make ineffective health maintenance the priority.",
+    optionsAr: ["عدم فعالية الحفاظ على الصحة", "اختلال سلامة الجلد", "نقص حجم السوائل", "الألم"],
+    noteAr: "تعديل نمط الحياة والالتزام بالعلاج يجعلان عدم فعالية الحفاظ على الصحة هو الأولوية."
+  },
+  {
+    id: "m14", src: "Mid 2025", topic: "Hypertension", type: "mcq",
+    q: "Stage 1 hypertension is defined as persistent blood pressure higher than:",
+    ar: "يُعرَّف ارتفاع ضغط الدم المرحلة الأولى (Stage 1) باستمرار الضغط أعلى من:",
+    options: ["110/60 mm Hg", "140/90 mm Hg", "120/70 mm Hg", "130/80 mm Hg"],
+    answer: 1,
+    note: "Course textbook definition: persistent SBP ≥ 140 and/or DBP ≥ 90 mm Hg (Book p. 47).",
+    optionsAr: ["110/60 مم زئبق", "140/90 مم زئبق", "120/70 مم زئبق", "130/80 مم زئبق"],
+    noteAr: "تعريف الكتاب المقرر: استمرار الضغط الانقباضي ≥ 140 و/أو الانبساطي ≥ 90 مم زئبق (ص 47)."
+  },
+  {
+    id: "m15", src: "Mid 2025", topic: "Hypertension", type: "mcq",
+    q: "Which action will the nurse take to obtain an accurate baseline blood pressure for a new patient?",
+    ar: "ما الإجراء الصحيح لقياس ضغط الدم الأساسي بدقة لمريض جديد؟",
+    options: ["Measure each arm and average results", "Deflate cuff at 5–10 mm Hg/sec", "Have the patient sit in a chair with feet flat on the floor", "Assist patient to supine position"],
+    answer: 2,
+    note: "Patient should sit comfortably with both feet flat on the floor and arm at heart level (Book p. 52).",
+    optionsAr: ["قياس كل ذراع وأخذ المتوسط", "تفريغ الكفة بمعدل 5–10 مم زئبق/ثانية", "جلوس المريض على كرسي مع وضع القدمين مسطحتين على الأرض", "مساعدة المريض على الاستلقاء على ظهره"],
+    noteAr: "يجب أن يجلس المريض بشكل مريح مع وضع القدمين مسطحتين على الأرض والذراع بمستوى القلب (الكتاب ص 52)."
+  },
+  {
+    id: "m16", src: "Mid 2025", topic: "Leukemia", type: "mcq",
+    q: "The nurse is assessing a patient diagnosed with acute myeloid leukemia (AML). Which assessment data support this diagnosis?",
+    ar: "أي علامة تقييمية تدعم تشخيص اللوكيميا النخاعية الحادة (AML)؟",
+    options: ["Nausea and vomiting", "Fever and infections", "Cervical lymphadenopathy and positive AFB", "Excessive energy and high platelets"],
+    answer: 1,
+    note: "Acute leukemia commonly presents with fever and recurrent infections (Book p. 101).",
+    optionsAr: ["الغثيان والقيء", "الحمى والعدوى", "تضخم العقد الليمفاوية العنقية ونتيجة AFB إيجابية", "طاقة مفرطة وارتفاع الصفائح الدموية"],
+    noteAr: "اللوكيميا الحادة تظهر عادة بحمى وعدوى متكررة (الكتاب ص 101)."
+  },
+  {
+    id: "m17", src: "Mid 2025", topic: "Leukemia", type: "mcq",
+    q: "A patient is diagnosed with leukemia. Which laboratory value would the nurse expect to assess?",
+    ar: "في مريض اللوكيميا (سرطان الدم)، أي نتيجة معملية يُتوقع ملاحظتها؟",
+    options: ["Elevated hemoglobin", "Decreased sedimentation rate", "Decreased red cell distribution width", "Elevated white blood cell count"],
+    answer: 3,
+    note: "Leukemia causes very high WBC counts and often lowers platelets and hemoglobin (Book p. 102).",
+    optionsAr: ["ارتفاع الهيموجلوبين", "انخفاض سرعة الترسيب", "انخفاض عرض توزيع كرات الدم الحمراء", "ارتفاع عدد كرات الدم البيضاء"],
+    noteAr: "اللوكيميا تسبب ارتفاعاً كبيراً في كرات الدم البيضاء وغالباً ما تخفض الصفائح والهيموجلوبين (الكتاب ص 102)."
+  },
+  {
+    id: "m18", src: "Mid 2025", topic: "Leukemia", type: "mcq",
+    q: "The nurse notes that a patient with leukemia has a low platelet count. Which intervention should be included?",
+    ar: "مريض لوكيميا لديه انخفاض في الصفائح الدموية. أي تدخل تمريضي يجب تضمينه؟",
+    options: ["Monitor closely for infection only", "Monitor temperature every 4 hours", "Use a soft small toothbrush for mouth care", "Initiate protective isolation precautions"],
+    answer: 2,
+    note: "Low platelets increase bleeding risk; use a soft toothbrush for oral hygiene (Book p. 103).",
+    optionsAr: ["المراقبة الدقيقة للعدوى فقط", "قياس درجة الحرارة كل 4 ساعات", "استخدام فرشاة أسنان ناعمة وصغيرة للعناية بالفم", "بدء احتياطات العزل الوقائي"],
+    noteAr: "انخفاض الصفائح يزيد خطر النزيف؛ استخدم فرشاة أسنان ناعمة لنظافة الفم (الكتاب ص 103)."
+  },
+  {
+    id: "m19", src: "Mid 2025", topic: "Leukemia", type: "mcq",
+    q: "Which of the following is the initial priority for a patient with acute lymphocytic leukemia (ALL)?",
+    ar: "ما الأولوية المبدئية لمريض اللوكيميا الليمفاوية الحادة (ALL)؟",
+    options: ["Instituting infection control precautions", "Encouraging iron-rich foods", "Assisting with coping with chronic illness", "Administering IM injections"],
+    answer: 0,
+    note: "Infection prevention is the top priority due to impaired immune function (Book pp. 100, 103).",
+    optionsAr: ["تطبيق احتياطات مكافحة العدوى", "تشجيع الأطعمة الغنية بالحديد", "المساعدة في التكيف مع المرض المزمن", "إعطاء الحقن العضلية"],
+    noteAr: "الوقاية من العدوى هي الأولوية القصوى بسبب ضعف جهاز المناعة (الكتاب ص 100، 103)."
+  },
+  {
+    id: "m20", src: "Mid 2025", topic: "Leukemia", type: "mcq",
+    q: "Which type of leukemia is most common in children?",
+    ar: "أي نوع من اللوكيميا هو الأكثر شيوعاً عند الأطفال؟",
+    options: ["Acute myelogenous leukemia", "Acute lymphocytic leukemia", "Chronic lymphocytic leukemia", "Chronic myelogenous leukemia"],
+    answer: 1,
+    note: "ALL (Acute lymphocytic/lymphoblastic leukemia) is the most common childhood leukemia.",
+    optionsAr: ["اللوكيميا النخاعية الحادة (AML)", "اللوكيميا الليمفاوية الحادة (ALL)", "اللوكيميا الليمفاوية المزمنة (CLL)", "اللوكيميا النخاعية المزمنة (CML)"],
+    noteAr: "اللوكيميا الليمفاوية الحادة (ALL) هي الأكثر شيوعاً في مرحلة الطفولة."
+  },
+
+  // --- FINAL 2025 / 2024 / 2026 (40 MCQs) ---
+  {
+    id: "f1", src: "Final 2025", topic: "Pneumonia", type: "mcq",
+    q: "A type of pneumonia which occurs within the first 48 hours of hospitalization is:",
+    ar: "نوع الالتهاب الرئوي الذي يحدث خلال أول 48 ساعة من دخول المستشفى هو:",
+    options: ["Hospital-acquired pneumonia", "Pneumonia in the immunocompromised host", "Community-acquired pneumonia", "Aspiration pneumonia"],
+    answer: 2,
+    note: "CAP occurs in the community or within the first 48 hours of hospitalization.",
+    optionsAr: ["الالتهاب الرئوي المكتسب من المستشفى", "الالتهاب الرئوي في ضعاف المناعة", "الالتهاب الرئوي المكتسب من المجتمع", "الالتهاب الرئوي الاستنشاقي"],
+    noteAr: "الالتهاب الرئوي المكتسب من المجتمع (CAP) يحدث في المجتمع أو خلال أول 48 ساعة من دخول المستشفى."
+  },
+  {
+    id: "f2", src: "Final 2025", topic: "Pneumonia", type: "mcq",
+    q: "Which nursing diagnosis should take priority when providing care for patients with pneumonia?",
+    ar: "أي تشخيص تمريضي له الأولوية عند رعاية مرضى الالتهاب الرئوي؟",
+    options: ["Acute pain related to lung expansion", "Ineffective airway clearance related to retained secretions", "Risk for imbalanced fluid volume", "Anxiety related to dyspnea"],
+    answer: 1,
+    note: "Airway clearance is always the #1 priority (ABCs).",
+    optionsAr: ["ألم حاد مرتبط بتمدد الرئة", "عدم فعالية تنظيف مجرى الهواء بسبب الإفرازات المحتبسة", "خطر عدم توازن حجم السوائل", "قلق مرتبط بضيق التنفس"],
+    noteAr: "تنظيف مجرى الهواء هو دائماً الأولوية رقم 1 (مبدأ ABCs)."
+  },
+  {
+    id: "f3", src: "Final 2025", topic: "Asthma", type: "mcq",
+    q: "Which clinical manifestation should the nurse expect to observe in a patient with asthma?",
+    ar: "أي عرض إكلينيكي تتوقع الممرضة ملاحظته في مريض الربو الشعبي؟",
+    options: ["Bradycardia", "Bradypnea", "Hypertension", "Tachycardia and wheezing"],
+    answer: 3,
+    note: "Tachycardia and expiratory wheezing are classic acute asthma findings.",
+    optionsAr: ["بطء القلب", "بطء التنفس", "ارتفاع ضغط الدم", "تسرع القلب وصفير الصدر (الوزيز)"],
+    noteAr: "تسرع القلب والوزيز الزفيري من العلامات الكلاسيكية للربو الحاد."
+  },
+  {
+    id: "f4", src: "Final 2025", topic: "COPD", type: "mcq",
+    q: "Removal of a portion of the lung parenchyma for end-stage COPD is called:",
+    ar: "استئصال جزء من نسيج الرئة في المراحل المتقدمة من COPD يُسمى:",
+    options: ["Bullectomy", "Lung Volume Reduction Surgery", "Lung transplantation", "Pneumonectomy"],
+    answer: 1,
+    note: "LVRS removes damaged lung parenchyma to improve breathing mechanics.",
+    optionsAr: ["استئصال الفقاعات الهوائية", "جراحة تقليل حجم الرئة", "زراعة الرئة", "استئصال الرئة الكامل"],
+    noteAr: "جراحة تقليل حجم الرئة (LVRS) تزيل أنسجة الرئة التالفة لتحسين ميكانيكية التنفس."
+  },
+  {
+    id: "f5", src: "Final 2025", topic: "Angina Pectoris", type: "mcq",
+    q: "A 63-year-old male with chest pain upon exertion (classical angina) needs rapid relief PRN. Which drug formulation should be used?",
+    ar: "رجل عمره 63 عاماً لديه ذبحة مستقرة ويحتاج لتخفيف سريع عند اللزوم. أي شكل دوائي يُستخدم؟",
+    options: ["Metoprolol", "Nitroglycerin patch", "Oral nitroglycerin", "Sublingual nitroglycerin"],
+    answer: 3,
+    note: "Sublingual nitroglycerin acts rapidly for acute angina relief.",
+    optionsAr: ["ميتوبرولول", "لصقة النيتروجليسرين", "نيتروجليسرين فموي", "نيتروجليسرين تحت اللسان"],
+    noteAr: "النيتروجليسرين تحت اللسان يعمل بسرعة لتخفيف الذبحة الصدرية الحادة."
+  },
+  {
+    id: "f6", src: "Final 2025", topic: "Angina Pectoris", type: "mcq",
+    q: "Angina pectoris discomfort is most commonly felt at which location?",
+    ar: "في أي مكان يُحس غالباً بانزعاج الذبحة الصدرية؟",
+    options: ["Retrosternal area", "Down the inside of the right arm", "Throat, jaws, and teeth only", "Upper abdomen"],
+    answer: 0,
+    note: "Classic angina is retrosternal (behind the sternum).",
+    optionsAr: ["منطقة خلف عظمة القص", "أسفل الجانب الداخلي للذراع الأيمن", "الحلق والفكين والأسنان فقط", "أعلى البطن"],
+    noteAr: "الذبحة الكلاسيكية تكون خلف عظمة القص (Retrosternal)."
+  },
+  {
+    id: "f7", src: "Final 2025", topic: "Hypertension", type: "mcq",
+    q: "What is the patient with primary hypertension likely to report?",
+    ar: "ماذا يُرجَّح أن يشتكي منه مريض ارتفاع ضغط الدم الأولي (الأساسي)؟",
+    options: ["No symptoms", "Dyspnea on exertion", "Cardiac palpitations", "Dizziness and vertigo"],
+    answer: 0,
+    note: "Hypertension is called the 'silent killer' because it is frequently asymptomatic.",
+    optionsAr: ["لا توجد أعراض", "ضيق تنفس مع المجهود", "خفقان القلب", "دوخة ودوار"],
+    noteAr: "يُسمى ارتفاع الضغط «القاتل الصامت» لأنه غالباً ما يكون بدون أعراض."
+  },
+  {
+    id: "f8", src: "Final 2025", topic: "DVT", type: "mcq",
+    q: "A patient has DVT in the left lower extremity and is on continuous IV heparin. Which nursing intervention is appropriate?",
+    ar: "مريض DVT بالساق اليسرى ويتلقى هيبارين وريدي مستمر. أي تدخل تمريضي مناسب؟",
+    options: ["Apply cool compresses", "Elevate the foot to promote venous return and reduce edema", "Massage the affected extremity", "Encourage frequent ambulation"],
+    answer: 1,
+    note: "Never massage a DVT calf. Elevate the extremity to reduce edema and promote venous return.",
+    optionsAr: ["وضع كمادات باردة", "رفع القدم لتعزيز العائد الوريدي وتقليل التورم", "تدليك الطرف المصاب", "تشجيع المشي المتكرر"],
+    noteAr: "لا تقم أبداً بتدليك سمانة مصابة بجلطة DVT. ارفع الطرف لتقليل التورم وتعزيز العائد الوريدي."
+  },
+  {
+    id: "f9", src: "Final 2025", topic: "DVT", type: "mcq",
+    q: "Which etiology regarding DVT is included in Virchow's Triad?",
+    ar: "أي سبب للجلطة الوريدية العميقة (DVT) يندرج ضمن ثالوث فيرشو؟",
+    options: ["Hypocoagulability", "Atherosclerosis", "Stasis of venous blood", "Diabetes mellitus"],
+    answer: 2,
+    note: "Virchow's triad: venous stasis, endothelial injury, hypercoagulability.",
+    optionsAr: ["نقص التجلط", "تصلب الشرايين", "ركود الدم الوريدي", "داء السكري"],
+    noteAr: "ثالوث فيرشو: ركود الدم الوريدي، إصابة بطانة الوعاء الدموي، وفرط التجلط."
+  },
+  {
+    id: "f10", src: "Final 2025", topic: "Anemia", type: "mcq",
+    q: "Aplastic anemia is a condition where:",
+    ar: "الأنيميا اللاتنسجية (Aplastic anemia) هي حالة فيها:",
+    options: ["RBCs are destroyed very fast", "There is deficiency of iron", "The bone marrow does not produce enough blood cells", "There is deficiency of vitamin B12"],
+    answer: 2,
+    note: "Aplastic anemia = bone marrow failure causing pancytopenia.",
+    optionsAr: ["تُدمر كرات الدم الحمراء بسرعة كبيرة", "يوجد نقص في الحديد", "لا ينتج نخاع العظم خلايا دم كافية", "يوجد نقص في فيتامين B12"],
+    noteAr: "الأنيميا اللاتنسجية = فشل نخاع العظم مما يسبب نقص جميع خلايا الدم."
+  },
+  {
+    id: "f11", src: "Final 2025", topic: "Anemia", type: "mcq",
+    q: "How would red blood cells appear on a blood smear in a patient with iron-deficiency anemia?",
+    ar: "كيف تظهر كرات الدم الحمراء في مسحة الدم عند مريض أنيميا نقص الحديد؟",
+    options: ["Hyperchromic and macrocytic", "Hypochromic and microcytic", "Hyperchromic and microcytic", "Hypochromic and macrocytic"],
+    answer: 1,
+    note: "Iron-deficiency anemia produces small (microcytic), pale (hypochromic) RBCs.",
+    optionsAr: ["عالية الصبغة وكبيرة الحجم", "منخفضة الصبغة وصغيرة الحجم", "عالية الصبغة وصغيرة الحجم", "منخفضة الصبغة وكبيرة الحجم"],
+    noteAr: "أنيميا نقص الحديد تنتج كرات دم حمراء صغيرة (microcytic) وشاحبة (hypochromic)."
+  },
+  {
+    id: "f12", src: "Final 2025", topic: "Anemia", type: "mcq",
+    q: "Which is the most important concept to teach a patient with aplastic anemia for health maintenance?",
+    ar: "ما أهم مفهوم يجب تعليمه لمريض الأنيميا اللاتنسجية للحفاظ على صحته؟",
+    options: ["Eat animal protein daily", "Avoid exposure to others with acute infection", "Practice yoga and meditation", "Get 8 hours of sleep"],
+    answer: 1,
+    note: "Neutropenia puts aplastic anemia patients at high risk of severe infection.",
+    optionsAr: ["تناول البروتين الحيواني يومياً", "تجنب مخالطة المصابين بعدوى حادة", "ممارسة اليوجا والتأمل", "النوم 8 ساعات"],
+    noteAr: "نقص العدلات يعرض مرضى الأنيميا اللاتنسجية لخطر كبير للإصابة بعدوى شديدة."
+  },
+  {
+    id: "f13", src: "Final 2025", topic: "Anemia", type: "mcq",
+    q: "Iron absorption is increased in the presence of:",
+    ar: "يزداد امتصاص الحديد في وجود:",
+    options: ["Vitamin A", "Vitamin B", "Vitamin D", "Vitamin C"],
+    answer: 3,
+    note: "Vitamin C (ascorbic acid) enhances non-heme iron absorption.",
+    optionsAr: ["فيتامين A", "فيتامين B", "فيتامين D", "فيتامين C"],
+    noteAr: "فيتامين C (حمض الأسكوربيك) يعزز امتصاص الحديد غير الهيمي."
+  },
+  {
+    id: "f14", src: "Final 2024", topic: "Anemia", type: "mcq",
+    q: "Which instruction should the nurse include about prescribed ferrous gluconate (iron) therapy?",
+    ar: "أي تعليمة يجب تضمينها حول تناول علاج الحديد (ferrous gluconate)؟",
+    options: ["Take with an antacid", "Take with a glass of milk", "Take with cereal", "Take on an empty stomach"],
+    answer: 3,
+    note: "Oral iron is best absorbed on an empty stomach (avoid milk, antacids, tea/coffee).",
+    optionsAr: ["تناوله مع مضاد حموضة", "تناوله مع كوب حليب", "تناوله مع حبوب الإفطار", "تناوله على معدة فارغة"],
+    noteAr: "الحديد الفموي يُمتص بشكل أفضل على معدة فارغة (تجنب الحليب ومضادات الحموضة والشاي/القهوة)."
+  },
+  {
+    id: "f15", src: "Final 2025", topic: "Peptic Ulcer", type: "mcq",
+    q: "Which statement is true regarding the pain associated with gastric ulcers?",
+    ar: "أي عبارة صحيحة بخصوص ألم قرحة المعدة (Gastric ulcer)؟",
+    options: ["Pain is relieved by eating", "Pain occurs 1–2 hours after a meal", "Pain occurs 2–4 hours after eating", "Pain occurs 2–4 hours before eating"],
+    answer: 1,
+    note: "Gastric ulcer pain typically occurs 1–2 hours after meals and may worsen with food.",
+    optionsAr: ["يزول الألم بتناول الطعام", "يحدث الألم بعد 1–2 ساعة من الوجبة", "يحدث الألم بعد 2–4 ساعات من الأكل", "يحدث الألم قبل 2–4 ساعات من الأكل"],
+    noteAr: "ألم قرحة المعدة يحدث عادة بعد 1–2 ساعة من الوجبات وقد يسوء بالطعام."
+  },
+  {
+    id: "f16", src: "Final 2025", topic: "Peptic Ulcer", type: "mcq",
+    q: "Which of the following is a surgical option for peptic ulcer disease when medications are ineffective?",
+    ar: "أي من التالي يُعد خياراً جراحياً لقرحة المعدة عند فشل العلاج الدوائي؟",
+    options: ["Endoscopy", "Vagotomy", "Proton pump inhibitor therapy", "Antacids"],
+    answer: 1,
+    note: "Vagotomy reduces gastric acid secretion by severing vagal nerve fibers.",
+    optionsAr: ["المنظار", "قطع العصب المبهم (Vagotomy)", "العلاج بمثبطات مضخة البروتون", "مضادات الحموضة"],
+    noteAr: "قطع العصب المبهم يقلل إفراز حمض المعدة."
+  },
+  {
+    id: "f17", src: "Final 2025", topic: "Peptic Ulcer", type: "mcq",
+    q: "What is a key sign of gastrointestinal bleeding in a patient with peptic ulcer disease?",
+    ar: "ما العلامة الرئيسية لنزيف الجهاز الهضمي عند مريض القرحة؟",
+    options: ["Hyperactivity", "Tarry stools", "Weight gain", "Excessive thirst"],
+    answer: 1,
+    note: "Black, tarry stools (melena) indicate upper GI bleeding.",
+    optionsAr: ["فرط النشاط", "براز أسود قطراني (Melena)", "زيادة الوزن", "عطش شديد"],
+    noteAr: "البراز الأسود القطراني (Melena) يشير إلى نزيف في الجهاز الهضمي العلوي."
+  },
+  {
+    id: "f18", src: "Final 2025", topic: "Intestinal Obstruction", type: "mcq",
+    q: "A physical block to passage of intestinal contents without disturbing the blood supply of the bowel is:",
+    ar: "انسداد مادي يمنع مرور محتويات الأمعاء دون تعطيل الإمداد الدموي هو:",
+    options: ["Mechanical obstruction", "Functional obstruction (dynamic, neurogenic)", "Strangulating obstruction", "Spinal cord injuries"],
+    answer: 0,
+    note: "Mechanical obstruction = physical blockage; strangulation compromises blood supply.",
+    optionsAr: ["انسداد ميكانيكي", "انسداد وظيفي (ديناميكي، عصبي)", "انسداد خانق", "إصابات الحبل الشوكي"],
+    noteAr: "الانسداد الميكانيكي = عائق مادي؛ الانسداد الخانق يعطل الإمداد الدموي."
+  },
+  {
+    id: "f19", src: "Final 2024", topic: "Intestinal Obstruction", type: "mcq",
+    q: "Which obstruction compromises blood supply leading to gangrene of the intestinal wall?",
+    ar: "أي نوع من الانسداد يعطل الإمداد الدموي مما يؤدي لغرغرينا بجدار الأمعاء؟",
+    options: ["Strangulation", "Functional obstruction", "Ineffective peristalsis", "Autonomic nervous system"],
+    answer: 0,
+    note: "Strangulated obstruction cuts off mesenteric blood flow and is a surgical emergency.",
+    optionsAr: ["الاختناق (Strangulation)", "انسداد وظيفي", "حركة دودية غير فعالة", "الجهاز العصبي الذاتي"],
+    noteAr: "الانسداد الخانق يقطع تدفق الدم المساريقي وهو حالة جراحية طارئة."
+  },
+  {
+    id: "f20", src: "Final 2025", topic: "Cirrhosis", type: "mcq",
+    q: "Which of the following is a common complication of portal hypertension in cirrhosis?",
+    ar: "ما هي المضاعفة الشائعة لارتفاع ضغط الوريد البابي في تليف الكبد؟",
+    options: ["Pulmonary embolism", "Esophageal varices", "Diabetes mellitus", "Myocardial infarction"],
+    answer: 1,
+    note: "Portal hypertension causes dilated esophageal veins (varices) prone to severe bleeding.",
+    optionsAr: ["الانسداد الرئوي", "دوالي المريء", "داء السكري", "احتشاء عضلة القلب"],
+    noteAr: "ارتفاع ضغط الوريد البابي يسبب توسع أوردة المريء (دوالي) المعرضة لنزيف شديد."
+  },
+  {
+    id: "f21", src: "Final 2025", topic: "Diabetes", type: "mcq",
+    q: "Catch the INCORRECT one from the following causes of hypoglycemia:",
+    ar: "اختر الإجابة غير الصحيحة من أسباب هبوط السكر (Hypoglycemia):",
+    options: ["Too much dose of insulin", "Too little dose of insulin", "Too much exercise", "Skipped or delayed meal"],
+    answer: 1,
+    note: "Too little insulin causes hyperglycemia, not hypoglycemia.",
+    optionsAr: ["جرعة زائدة من الإنسولين", "جرعة قليلة جداً من الإنسولين", "مجهود بدني زائد", "تفويت أو تأخير وجبة"],
+    noteAr: "قلة جرعة الإنسولين تسبب ارتفاع السكر وليس هبوطه."
+  },
+  {
+    id: "f22", src: "Final 2025", topic: "Diabetes", type: "mcq",
+    q: "Which test tells you the average level of blood sugar over the past 2 to 3 months?",
+    ar: "أي تحليل يوضح متوسط مستوى سكر الدم خلال آخر 2 إلى 3 أشهر؟",
+    options: ["Hemoglobin A1c (HbA1c)", "Random plasma glucose", "Oral Glucose Tolerance Test", "Fasting Plasma Glucose"],
+    answer: 0,
+    note: "HbA1c reflects average glycemic control over ~2–3 months (Book pp. 159–160).",
+    optionsAr: ["السكر التراكمي (HbA1c)", "سكر البلازما العشوائي", "اختبار تحمل الجلوكوز الفموي", "سكر البلازما الصائم"],
+    noteAr: "HbA1c يعكس متوسط التحكم في السكر خلال 2–3 أشهر تقريباً (الكتاب ص 159–160)."
+  },
+  {
+    id: "f23", src: "Final 2025", topic: "Diabetes", type: "mcq",
+    q: "Glucagon can best be described as a hormone that is:",
+    ar: "أفضل وصف لهرمون الجلوكاجون (Glucagon) هو أنه:",
+    options: ["Secreted by alpha cells and raises blood glucose", "Secreted by alpha cells and decreases blood glucose", "Secreted by beta cells and decreases blood glucose", "Secreted by beta cells and raises blood glucose"],
+    answer: 0,
+    note: "Alpha cells secrete glucagon to raise blood glucose; beta cells secrete insulin to lower it.",
+    optionsAr: ["يُفرز من خلايا ألفا ويرفع سكر الدم", "يُفرز من خلايا ألفا ويخفض سكر الدم", "يُفرز من خلايا بيتا ويخفض سكر الدم", "يُفرز من خلايا بيتا ويرفع سكر الدم"],
+    noteAr: "خلايا ألفا تفرز الجلوكاجون لرفع سكر الدم؛ خلايا بيتا تفرز الإنسولين لخفضه."
+  },
+  {
+    id: "f24", src: "Final 2025", topic: "Diabetes", type: "mcq",
+    q: "Ali, 16 years old, is diagnosed with type 1 diabetes. What medical management will likely be prescribed?",
+    ar: "علي (16 سنة) شُخص بالسكري من النوع الأول. ما الخطة العلاجية المتوقعة؟",
+    options: ["A meal plan plus insulin therapy", "A meal plan plus regular exercise only", "Education plus oral hypoglycemics", "A meal plan plus oral antidiabetic agent"],
+    answer: 0,
+    note: "Type 1 DM requires lifelong insulin therapy plus a meal plan.",
+    optionsAr: ["خطة غذائية بالإضافة للعلاج بالإنسولين", "خطة غذائية مع رياضة منتظمة فقط", "تثقيف صحي مع خافضات سكر فموية", "خطة غذائية مع دواء فموي للسكري"],
+    noteAr: "النوع الأول من السكري يتطلب علاجاً بالإنسولين مدى الحياة مع خطة غذائية."
+  },
+  {
+    id: "f25", src: "Final 2025", topic: "Thyroid", type: "mcq",
+    q: "A patient does not eat enough iodine in their diet. What condition are they most susceptible to?",
+    ar: "مريض لا يتناول كمية كافية من اليود في غذائه. أي حالة هو الأكثر عرضة لها؟",
+    options: ["Pheochromocytoma", "Hyperthyroidism", "Thyroid storm", "Hypothyroidism"],
+    answer: 3,
+    note: "Iodine is required to synthesize thyroid hormones; deficiency leads to hypothyroidism/goiter.",
+    optionsAr: ["ورم القواتم", "فرط نشاط الغدة الدرقية", "العاصفة الدرقية", "قصور الغدة الدرقية"],
+    noteAr: "اليود ضروري لتصنيع هرمونات الدرقية؛ نقصه يؤدي لقصور الدرقية أو تضخمها."
+  },
+  {
+    id: "f26", src: "Final 2025", topic: "Thyroid", type: "mcq",
+    q: "Which health concern should a nurse expect a patient with hypothyroidism to report?",
+    ar: "أي شكوى تتوقع الممرضة سماعها من مريض قصور الغدة الدرقية؟",
+    options: ["Increased appetite and weight loss", "Puffiness of the face and hands", "Nervousness and tremors", "Thyroid gland swelling only"],
+    answer: 1,
+    note: "Myxedema/puffiness of face and hands is characteristic of hypothyroidism.",
+    optionsAr: ["زيادة الشهية وفقدان الوزن", "انتفاخ الوجه واليدين", "العصبية والرعشة", "تضخم الغدة الدرقية فقط"],
+    noteAr: "الوذمة المخاطية وانتفاخ الوجه واليدين من سمات قصور الغدة الدرقية."
+  },
+  {
+    id: "f27", src: "Final 2025", topic: "Thyroid", type: "mcq",
+    q: "Which complication occurs due to accidental removal of parathyroid glands during total thyroidectomy?",
+    ar: "ما المضاعفة الناتجة عن الإزالة غير المقصودة للغدد الجار درقية أثناء استئصال الغدة الدرقية؟",
+    options: ["Hypocalcemic tetany", "Vocal cord weakness", "Aphonia", "Hematoma formation"],
+    answer: 0,
+    note: "Loss of PTH causes severe hypocalcemia and tetany.",
+    optionsAr: ["تكزز نقص الكالسيوم (Hypocalcemic tetany)", "ضعف الأحبال الصوتية", "فقدان الصوت", "تكون ورم دموي"],
+    noteAr: "فقدان هرمون الغدد الجار درقية (PTH) يسبب نقص كالسيوم شديد وتكزز."
+  },
+  {
+    id: "f28", src: "Final 2025", topic: "Thyroid", type: "mcq",
+    q: "A patient has extremely high T3 and T4 levels. Which sign/symptom does NOT present with this condition?",
+    ar: "مريض لديه ارتفاع شديد في T3 و T4. أي عرض لا يظهر في هذه الحالة؟",
+    options: ["Weight loss", "Intolerance to heat", "Decreased bowel movement", "Hair loss"],
+    answer: 2,
+    note: "Hyperthyroidism causes diarrhea/increased bowel movements, NOT decreased bowel movements.",
+    optionsAr: ["فقدان الوزن", "عدم تحمل الحرارة", "انخفاض حركة الأمعاء (إمساك)", "تساقط الشعر"],
+    noteAr: "فرط نشاط الغدة الدرقية يسبب إسهالاً وزيادة حركة الأمعاء، وليس انخفاضها."
+  },
+  {
+    id: "f29", src: "Final 2025", topic: "SLE", type: "mcq",
+    q: "Which symptom is a hallmark of severe renal involvement in Systemic Lupus Erythematosus (SLE)?",
+    ar: "أي عرض يُعد علامة مميزة لإصابة الكلى الشديدة في مرض الذئبة الحمراء (SLE)؟",
+    options: ["Joint stiffness", "Proteinuria", "Skin rash", "Abdominal pain"],
+    answer: 1,
+    note: "Lupus nephritis classically causes proteinuria.",
+    optionsAr: ["تيبس المفاصل", "وجود بروتين في البول (Proteinuria)", "طفح جلدي", "ألم في البطن"],
+    noteAr: "التهاب الكلى الذئبي يسبب كلاسيكياً بيلة بروتينية (Proteinuria)."
+  },
+  {
+    id: "f30", src: "Final 2025", topic: "SLE", type: "mcq",
+    q: "What environmental factor can trigger Systemic Lupus Erythematosus exacerbations?",
+    ar: "ما العامل البيئي الذي يمكن أن يهيج نوبات الذئبة الحمراء؟",
+    options: ["Cold temperatures", "Sun exposure", "High altitudes", "Air pollution"],
+    answer: 1,
+    note: "UV light / sun exposure triggers SLE flares and rashes.",
+    optionsAr: ["درجات الحرارة الباردة", "التعرض للشمس", "المرتفعات العالية", "تلوث الهواء"],
+    noteAr: "الأشعة فوق البنفسجية والتعرض للشمس يهيجان نوبات الذئبة الحمراء والطفح الجلدي."
+  },
+  {
+    id: "f31", src: "Final 2025", topic: "SLE", type: "mcq",
+    q: "What is a common hematologic finding in Systemic Lupus Erythematosus?",
+    ar: "ما النتيجة الدموية الشائعة في مرض الذئبة الحمراء؟",
+    options: ["Leukocytosis", "Thrombocytopenia", "Hypercalcemia", "Hyperglycemia"],
+    answer: 1,
+    note: "Thrombocytopenia, anemia, and leukopenia are common in SLE.",
+    optionsAr: ["ارتفاع كرات الدم البيضاء", "نقص الصفائح الدموية", "ارتفاع الكالسيوم", "ارتفاع السكر"],
+    noteAr: "نقص الصفائح، الأنيميا، ونقص كرات الدم البيضاء شائعة في الذئبة الحمراء."
+  },
+  {
+    id: "f32", src: "Final 2025", topic: "SLE", type: "mcq",
+    q: "What is the primary characteristic of Systemic Lupus Erythematosus?",
+    ar: "ما السمة الأساسية لمرض الذئبة الحمراء الجهازية (SLE)؟",
+    options: ["Affects only the skin", "It is a multisystem autoimmune disease", "Caused by bacterial infections", "Limited to joint involvement"],
+    answer: 1,
+    note: "SLE is a chronic multisystem autoimmune inflammatory disorder.",
+    optionsAr: ["يؤثر على الجلد فقط", "مرض مناعي ذاتي يصيب أجهزة متعددة", "يسببه عدوى بكتيرية", "يقتصر على إصابة المفاصل"],
+    noteAr: "الذئبة الحمراء اضطراب التهابي مناعي ذاتي مزمن يصيب أجهزة متعددة."
+  },
+  {
+    id: "f33", src: "Final 2026", topic: "Diabetes", type: "mcq",
+    q: "The chronic effect of diabetes on the kidney is mainly a result of:",
+    ar: "التأثير المزمن لمرض السكري على الكلى يكون أساساً نتيجة:",
+    options: ["Nephropathy", "Neuropathy", "Retinopathy", "Cardiomyopathy"],
+    answer: 0,
+    note: "Book p. 169: Diabetic nephropathy damages the kidneys.",
+    optionsAr: ["اعتلال الكلى", "اعتلال الأعصاب", "اعتلال الشبكية", "اعتلال عضلة القلب"],
+    noteAr: "الكتاب ص 169: اعتلال الكلى السكري يتلف الكلى."
+  },
+  {
+    id: "f34", src: "Final 2026", topic: "Diabetes", type: "mcq",
+    q: "The chronic effect of diabetes on the eyes is mainly a result of:",
+    ar: "التأثير المزمن لمرض السكري على العين يكون أساساً نتيجة:",
+    options: ["Nephropathy", "Retinopathy", "Neuropathy", "Peripheral vascular disease"],
+    answer: 1,
+    note: "Book p. 169: Diabetic retinopathy damages retinal vessels.",
+    optionsAr: ["اعتلال الكلى", "اعتلال الشبكية", "اعتلال الأعصاب", "مرض الأوعية الدموية الطرفية"],
+    noteAr: "الكتاب ص 169: اعتلال الشبكية السكري يتلف أوعية الشبكية."
+  },
+  {
+    id: "f35", src: "Final 2026", topic: "Diabetes", type: "mcq",
+    q: "The target level of HbA1c indicating good control of hyperglycemia in a diabetic patient is:",
+    ar: "المستوى المستهدف للسكر التراكمي (HbA1c) الذي يدل على تحكم جيد في السكر هو:",
+    options: ["Less than 5%", "Less than 6%", "Less than 7%", "Less than 9%"],
+    answer: 2,
+    note: "Book p. 160: Target HbA1c is less than 7%.",
+    optionsAr: ["أقل من 5%", "أقل من 6%", "أقل من 7%", "أقل من 9%"],
+    noteAr: "الكتاب ص 160: المستوى المستهدف لـ HbA1c هو أقل من 7%."
+  },
+  {
+    id: "f36", src: "Final 2026", topic: "Diabetes", type: "mcq",
+    q: "A 35-year-old woman with a family history of DM has a fasting blood glucose of 180 mg/dL. She is likely classified as:",
+    ar: "امرأة (35 سنة) لديها تاريخ عائلي للسكري وسكرها الصائم 180 mg/dL. تُصنف غالباً كـ:",
+    options: ["Type 1", "Type 2", "Gestational", "Secondary"],
+    answer: 1,
+    note: "Book pp. 151, 158: Adult with family history & FBG 180 mg/dL suggests Type 2 DM.",
+    optionsAr: ["النوع الأول", "النوع الثاني", "سكري الحمل", "سكري ثانوي"],
+    noteAr: "الكتاب ص 151، 158: بالغ لديه تاريخ عائلي وسكر صائم 180 mg/dL يشير للنوع الثاني."
+  },
+  {
+    id: "f37", src: "Final 2026", topic: "Diabetes", type: "mcq",
+    q: "Ahmed, 25 years old, is diagnosed with type 2 diabetes. What medical management is likely prescribed?",
+    ar: "أحمد (25 سنة) شُخص بالسكري من النوع الثاني. ما الخطة العلاجية المتوقعة؟",
+    options: ["Insulin only from diagnosis", "A meal plan plus an oral antidiabetic agent when needed", "No dietary modification", "Glucagon injections every day"],
+    answer: 1,
+    note: "Book p. 156: Diet/exercise plus oral agents when needed.",
+    optionsAr: ["إنسولين فقط منذ التشخيص", "خطة غذائية بالإضافة لدواء سكري فموي عند الحاجة", "لا يوجد تعديل غذائي", "حقن جلوكاجون يومياً"],
+    noteAr: "الكتاب ص 156: نظام غذائي ورياضة بالإضافة لأدوية فموية عند الحاجة."
+  },
+  {
+    id: "f38", src: "Final 2026", topic: "Pneumonia", type: "mcq",
+    q: "A patient with pneumonia has fever and periods of diaphoresis. Which nursing intervention is a priority?",
+    ar: "مريض التهاب رئوي يعاني من حمى وتعرق. أي تدخل تمريضي له الأولوية؟",
+    options: ["Restrict all oral fluids", "Keep patient flat in bed", "Provide fluid intake of about 3 L/day if not contraindicated", "Avoid monitoring temperature"],
+    answer: 2,
+    note: "Hydration prevents dehydration from fever/sweating and helps liquefy secretions.",
+    optionsAr: ["منع جميع السوائل الفموية", "إبقاء المريض مستلقياً مسطحاً في السرير", "تقديم سوائل حوالي 3 لتر/يوم ما لم يكن هناك مانع", "تجنب قياس درجة الحرارة"],
+    noteAr: "الترطيب يمنع الجفاف الناتج عن الحمى والتعرق ويساعد على تسييل الإفرازات."
+  },
+  {
+    id: "f39", src: "Final 2026", topic: "Asthma", type: "mcq",
+    q: "Which of the following is a late/serious sign of a severe bronchial asthma attack?",
+    ar: "أي مما يلي علامة متأخرة وخطيرة لنوبة الربو الشعبي الشديدة؟",
+    options: ["Urticaria", "Cyanosis", "Increased appetite", "Nasal itching"],
+    answer: 1,
+    note: "Cyanosis signals severe hypoxia during an acute asthma exacerbation.",
+    optionsAr: ["الشرى (الأرتيكاريا)", "الزرقة (Cyanosis)", "زيادة الشهية", "حكة الأنف"],
+    noteAr: "الزرقة تشير إلى نقص أكسجين شديد أثناء نوبة الربو الحادة."
+  },
+  {
+    id: "f40", src: "Final 2026", topic: "Heart Failure", type: "mcq",
+    q: "A patient with severe heart failure suddenly becomes confused and dizzy. What is the most appropriate initial action?",
+    ar: "مريض هبوط قلب شديد أصيب فجأة بتشوش ودوخة. ما الإجراء المبدئي الأنسب؟",
+    options: ["Encourage ambulation", "Check oxygen saturation", "Give a large meal", "Place in Trendelenburg position"],
+    answer: 1,
+    note: "Sudden confusion/dizziness suggests cerebral hypoxia — check SpO2 first.",
+    optionsAr: ["تشجيع المشي", "فحص تشبع الأكسجين (SpO2)", "تقديم وجبة كبيرة", "وضعه في وضعية ترندلنبرج"],
+    noteAr: "التشوش والدوخة المفاجئان يشيران لنقص أكسجين المخ — افحص تشبع الأكسجين أولاً."
+  },
+  {
+    id: "f41", src: "Final 2026", topic: "Heart Failure", type: "mcq",
+    q: "The hallmark symptom of left-sided heart failure is:",
+    ar: "العرض المميز لهبوط القلب الأيسر هو:",
+    options: ["Ascites only", "Dyspnea and orthopnea", "Peripheral neuropathy", "Calf tenderness"],
+    answer: 1,
+    note: "Left-sided HF causes pulmonary congestion (dyspnea, orthopnea, crackles).",
+    optionsAr: ["استسقاء البطن فقط", "ضيق التنفس وضيق التنفس الاضطجاعي", "اعتلال الأعصاب الطرفية", "ألم عند لمس السمانة"],
+    noteAr: "هبوط القلب الأيسر يسبب احتقاناً رئوياً (ضيق تنفس، ضيق تنفس اضطجاعي، كراكلز)."
+  },
+  {
+    id: "f42", src: "Final 2026", topic: "COPD", type: "mcq",
+    q: "The two major conditions included under COPD are:",
+    ar: "الحالتان الرئيسيتان المندرجتان تحت مرض الانسداد الرئوي المزمن (COPD) هما:",
+    options: ["Asthma and pneumonia", "Chronic bronchitis and emphysema", "Tuberculosis and bronchiectasis", "Pulmonary edema and pleurisy"],
+    answer: 1,
+    note: "Book p. 36: COPD includes chronic bronchitis and emphysema.",
+    optionsAr: ["الربو والالتهاب الرئوي", "التهاب الشعب المزمن وانتفاخ الرئة (Emphysema)", "الدرن وتوسع القصبات", "الوذمة الرئوية والتهاب الجنبة"],
+    noteAr: "الكتاب ص 36: COPD يشمل التهاب الشعب المزمن وانتفاخ الرئة."
+  },
+  {
+    id: "f43", src: "Final 2026", topic: "DVT", type: "mcq",
+    q: "Based on Virchow's triad, which patient is at highest risk for DVT?",
+    ar: "بناءً على ثالوث فيرشو، أي مريض أكثر عرضة للإصابة بجلطة وريدية عميقة (DVT)؟",
+    options: ["65-year-old female on post-op day 1 after joint replacement surgery", "Healthy young adult walking regularly", "Patient with no immobility or clotting risk", "Patient doing routine light exercise"],
+    answer: 0,
+    note: "Orthopedic surgery + immobility + age combine venous stasis, injury, and hypercoagulability.",
+    optionsAr: ["سيدة عمرها 65 عاماً في اليوم الأول بعد جراحة استبدال مفصل", "شاب سليم يمشي بانتظام", "مريض بدون قلة حركة أو خطر تجلط", "مريض يمارس رياضة خفيفة روتينية"],
+    noteAr: "جراحة العظام + قلة الحركة + العمر تجمع بين ركود الدم والإصابة وفرط التجلط."
+  },
+  {
+    id: "f44", src: "Final 2026", topic: "DVT", type: "mcq",
+    q: "Which sign would possibly indicate that deep vein thrombosis (DVT) is present?",
+    ar: "أي علامة تشير لاحتمالية وجود جلطة وريدية عميقة (DVT)؟",
+    options: ["Cool extremity", "Warm extremity", "Painless pale fingers", "Bilateral equal temperature with no symptoms"],
+    answer: 1,
+    note: "Book p. 83: DVT presents with a warm, swollen, tender extremity.",
+    optionsAr: ["طرف بارد", "طرف دافئ", "أصابع شاحبة غير مؤلمة", "حرارة متساوية بالطرفين بدون أعراض"],
+    noteAr: "الكتاب ص 83: تظهر DVT بطرف دافئ، متورم، ومؤلم عند اللمس."
+  }
+];
+
+const TF_BANK = [
+  // --- MIDTERM 2025 (10 T/F) ---
+  { id: "tf1", src: "Mid 2025", topic: "Heart Failure", type: "tf", q: "Oral diuretics should be administered early in the morning so that diuresis does not interfere with nighttime rest.", ar: "يجب إعطاء مدرات البول الفموية صباحاً باكراً حتى لا تعيق النوم ليلاً.", options: ["True", "False"], answer: 0, note: "Prevents nocturia and disturbed sleep.", noteAr: "يمنع التبول الليلي ويحافظ على النوم الهادئ." },
+  { id: "tf2", src: "Mid 2025", topic: "Heart Failure", type: "tf", q: "A patient with heart failure should avoid having two significant energy-consuming activities on the same day.", ar: "يجب على مريض هبوط القلب تجنب نشاطين مجهدين في نفس اليوم.", options: ["True", "False"], answer: 0, note: "Balances activity with rest to reduce cardiac workload (Book pp. 58–59).", noteAr: "يوازن بين النشاط والراحة لتقليل العبء على القلب (الكتاب ص 58–59)." },
+  { id: "tf3", src: "Mid 2025", topic: "Heart Failure", type: "tf", q: "Systolic heart failure is the most common type and is characterized by a weakened heart muscle.", ar: "هبوط القلب الانقباضي هو النوع الأكثر شيوعاً ويتميز بضعف عضلة القلب.", options: ["True", "False"], answer: 0, note: "Book p. 60.", noteAr: "الكتاب ص 60." },
+  { id: "tf4", src: "Mid 2025", topic: "Angina Pectoris", type: "tf", q: "The nurse should instruct the patient experiencing angina to rest in bed in a supine position.", ar: "يجب توجيه مريض الذبحة الصدرية للاستلقاء مسطحاً على ظهره (supine).", options: ["True", "False"], answer: 1, note: "FALSE — rest in a semi-Fowler's position (Book p. 57).", noteAr: "خطأ — يجب أن يستريح في وضع شبه جالس (semi-Fowler's) (الكتاب ص 57)." },
+  { id: "tf5", src: "Mid 2025", topic: "Hypertension", type: "tf", q: "Secondary hypertension has an unknown cause.", ar: "ارتفاع ضغط الدم الثانوي له سبب غير معروف.", options: ["True", "False"], answer: 1, note: "FALSE — primary has unknown cause; secondary has an identifiable cause.", noteAr: "خطأ — الضغط الأولي سببه غير معروف؛ أما الثانوي فله سبب محدد." },
+  { id: "tf6", src: "Mid 2025", topic: "Hypertension", type: "tf", q: "There is a strong relationship between excess body weight and increased blood pressure.", ar: "توجد علاقة قوية بين زيادة الوزن وارتفاع ضغط الدم.", options: ["True", "False"], answer: 0, note: "Book p. 49.", noteAr: "الكتاب ص 49." },
+  { id: "tf7", src: "Mid 2025", topic: "Hypertension", type: "tf", q: "The recommended balanced diet for hypertensive patients is low in potassium, magnesium, and calcium.", ar: "النظام الغذائي الموصى به لمرضى الضغط يكون منخفض البوتاسيوم والمغنيسيوم والكالسيوم.", options: ["True", "False"], answer: 1, note: "FALSE — ensures adequate intake of K, Mg, and Ca (Book p. 51).", noteAr: "خطأ — يضمن تناول كميات كافية من البوتاسيوم والمغنيسيوم والكالسيوم (الكتاب ص 51)." },
+  { id: "tf8", src: "Mid 2025", topic: "Leukemia", type: "tf", q: "Exposure to ionizing radiation decreases the risk of leukemia.", ar: "التعرض للإشعاع المؤين يقلل من خطر الإصابة باللوكيميا.", options: ["True", "False"], answer: 1, note: "FALSE — ionizing radiation increases leukemia risk (Book p. 100).", noteAr: "خطأ — الإشعاع المؤين يزيد خطر الإصابة باللوكيميا (الكتاب ص 100)." },
+  { id: "tf9", src: "Mid 2025", topic: "Leukemia", type: "tf", q: "Leukocytosis can be a normal response to increased need, such as infection.", ar: "زيادة كرات الدم البيضاء (Leukocytosis) قد تكون استجابة طبيعية للعدوى.", options: ["True", "False"], answer: 0, note: "Book p. 99.", noteAr: "الكتاب ص 99." },
+  { id: "tf10", src: "Mid 2025", topic: "Leukemia", type: "tf", q: "Leukemia causes high levels of platelets, red blood cells, and hemoglobin.", ar: "تسبب اللوكيميا ارتفاع مستويات الصفائح الدموية وكرات الدم الحمراء والهيموجلوبين.", options: ["True", "False"], answer: 1, note: "FALSE — WBCs are high, while platelets and Hb are often low (Book p. 102).", noteAr: "خطأ — كرات الدم البيضاء ترتفع، بينما الصفائح والهيموجلوبين غالباً ما تنخفض (الكتاب ص 102)." },
+
+  // --- FINAL 2025 (20 T/F) ---
+  { id: "tf11", src: "Final 2025", topic: "Thyroid", type: "tf", q: "Grave's disease is due to hypoactivity of the thyroid gland.", ar: "مرض جريفز ناتج عن خمول الغدة الدرقية.", options: ["True", "False"], answer: 1, note: "FALSE — Graves' disease is autoimmune hyperthyroidism.", noteAr: "خطأ — مرض جريفز هو فرط نشاط مناعي ذاتي للغدة الدرقية." },
+  { id: "tf12", src: "Final 2025", topic: "Thyroid", type: "tf", q: "Total vocal cord paralysis means aphonia.", ar: "الشلل الكامل للأحبال الصوتية يعني فقدان الصوت (aphonia).", options: ["True", "False"], answer: 0, note: "True — total loss of voice.", noteAr: "صحيح — فقدان كامل للصوت." },
+  { id: "tf13", src: "Final 2025", topic: "Thyroid", type: "tf", q: "Hypothyroidism occurs when the thyroid creates less than the normal amount of thyroid hormone.", ar: "يحدث قصور الغدة الدرقية عندما تفرز هرمونات أقل من الطبيعي.", options: ["True", "False"], answer: 0, note: "True." },
+  { id: "tf14", src: "Final 2025", topic: "Diabetes", type: "tf", q: "Oral hypoglycemic agents are the most used with type 1 diabetes.", ar: "خافضات السكر الفموية هي الأكثر استخداماً مع السكري من النوع الأول.", options: ["True", "False"], answer: 1, note: "FALSE — Type 1 DM requires insulin.", noteAr: "خطأ — السكري من النوع الأول يتطلب الإنسولين." },
+  { id: "tf15", src: "Final 2025", topic: "Diabetes", type: "tf", q: "Fasting blood glucose level less than 70 mg/dL means hypoglycemia.", ar: "مستوى سكر الدم الصائم أقل من 70 mg/dL يعني هبوط السكر.", options: ["True", "False"], answer: 0, note: "TRUE* — Note: course book mentions ~50–60 mg/dL; exam uses <70 mg/dL.", noteAr: "صحيح* — ملاحظة: الكتاب يذكر ~50–60 mg/dL؛ والامتحان يستخدم <70 mg/dL." },
+  { id: "tf16", src: "Final 2025", topic: "Diabetes", type: "tf", q: "Polyuria means increased urination.", ar: "بولي يوريا (Polyuria) تعني زيادة التبول.", options: ["True", "False"], answer: 0, note: "True." },
+  { id: "tf17", src: "Final 2025", topic: "Gallbladder", type: "tf", q: "Cholesterol stones are the least common type of gallstones, accounting for about 20% of all gallstones.", ar: "حصوات الكوليسترول هي الأقل شيوعاً (حوالي 20% من الحصوات).", options: ["True", "False"], answer: 1, note: "FALSE — cholesterol stones are the most common type.", noteAr: "خطأ — حصوات الكوليسترول هي النوع الأكثر شيوعاً." },
+  { id: "tf18", src: "Final 2025", topic: "Gallbladder", type: "tf", q: "A major risk factor for cholecystitis is obstruction of the cystic duct by gallstones.", ar: "أحد عوامل الخطر الرئيسية لالتهاب المرارة هو انسداد القناة المرارية بالحصوات.", options: ["True", "False"], answer: 0, note: "True." },
+  { id: "tf19", src: "Final 2025", topic: "Intestinal Obstruction", type: "tf", q: "In small bowel obstruction, the patient passes blood and mucus but no fecal matter.", ar: "في انسداد الأمعاء الدقيقة، يخرج المريض دماً ومخاطاً دون براز.", options: ["True", "False"], answer: 1, note: "FALSE per Final 2024 & Final 2025 answer keys.", noteAr: "خطأ حسب نماذج إجابات فاينل 2024 وفاينل 2025." },
+  { id: "tf20", src: "Final 2025", topic: "Peptic Ulcer", type: "tf", q: "The main cause of peptic ulcer disease is infection with Helicobacter pylori.", ar: "السبب الرئيسي لقرحة المعدة هو العدوى ببكتيريا H. pylori.", options: ["True", "False"], answer: 0, note: "True." },
+  { id: "tf21", src: "Final 2025", topic: "Anemia", type: "tf", q: "High levels of iron lead to the body producing fewer red blood cells.", ar: "ارتفاع مستويات الحديد يؤدي لإنتاج الجسم كرات دم حمراء أقل.", options: ["True", "False"], answer: 1, note: "FALSE — iron deficiency reduces RBC production.", noteAr: "خطأ — نقص الحديد هو الذي يقلل إنتاج كرات الدم الحمراء." },
+  { id: "tf22", src: "Final 2025", topic: "Anemia", type: "tf", q: "The least common type of anemia is iron-deficiency anemia.", ar: "أقل أنواع الأنيميا شيوعاً هي أنيميا نقص الحديد.", options: ["True", "False"], answer: 1, note: "FALSE — iron-deficiency anemia is the most common.", noteAr: "خطأ — أنيميا نقص الحديد هي الأكثر شيوعاً." },
+  { id: "tf23", src: "Final 2025", topic: "Anemia", type: "tf", q: "Anemia is not a specific disease state but a sign of an underlying disorder.", ar: "الأنيميا ليست مرضاً قائماً بذاته بل علامة على اضطراب كامن.", options: ["True", "False"], answer: 0, note: "True." },
+  { id: "tf24", src: "Final 2025", topic: "Anemia", type: "tf", q: "A person can develop iron-deficiency anemia despite eating food that contains adequate iron.", ar: "يمكن أن يصاب الشخص بأنيميا نقص الحديد رغم تناول طعام غني بالحديد.", options: ["True", "False"], answer: 0, note: "TRUE — due to malabsorption or blood loss.", noteAr: "صحيح — بسبب سوء الامتصاص أو فقدان الدم." },
+  { id: "tf25", src: "Final 2025", topic: "Angina Pectoris", type: "tf", q: "In unstable angina, the pain is thought to be caused by coronary artery vasospasm.", ar: "في الذبحة غير المستقرة، يُعتقد أن الألم ناتج عن تشنج الشريان التاجي.", options: ["True", "False"], answer: 1, note: "FALSE — coronary vasospasm causes Variant (Prinzmetal's) angina.", noteAr: "خطأ — تشنج الشريان التاجي يسبب الذبحة المتغيرة (برنزميتال)." },
+  { id: "tf26", src: "Final 2025", topic: "Pneumonia", type: "tf", q: "In Hospital Acquired Pneumonia (HAP), the symptoms occur more than 48 hours after admission to hospital.", ar: "في الالتهاب الرئوي المكتسب من المستشفى (HAP)، تظهر الأعراض بعد أكثر من 48 ساعة من الدخول.", options: ["True", "False"], answer: 0, note: "True." },
+  { id: "tf27", src: "Final 2025", topic: "Pneumonia", type: "tf", q: "Panlobar pneumonia means pneumonia affecting one lobe of a lung.", ar: "الالتهاب الرئوي الشامل (Panlobar) يصيب فصاً واحداً من الرئة.", options: ["True", "False"], answer: 1, note: "FALSE — Final 2025 & 2026 correctly mark FALSE (note: Final 2024 key marked TRUE erroneously).", noteAr: "خطأ — فاينل 2025 و 2026 يصنفانها خطأ بشكل صحيح." },
+  { id: "tf28", src: "Final 2025", topic: "Asthma", type: "tf", q: "Asthma differs from COPD in that it is reversible, either spontaneously or with treatment.", ar: "يختلف الربو عن COPD في أنه قابل للارتجاع (reversible) تلقائياً أو بالعلاج.", options: ["True", "False"], answer: 0, note: "True." },
+  { id: "tf29", src: "Final 2025", topic: "COPD", type: "tf", q: "Stage 3 of COPD: FEV1 is between 50 and 79%.", ar: "المرحلة الثالثة من COPD تكون فيها FEV1 بين 50 و 79%.", options: ["True", "False"], answer: 1, note: "FALSE — Stage 3 (severe) is 30–49%.", noteAr: "خطأ — المرحلة الثالثة (الشديدة) هي 30–49%." },
+
+  // --- FINAL 2026 (31 T/F) ---
+  { id: "tf30", src: "Final 2026", topic: "Diabetes", type: "tf", q: "Diabetes mellitus (DM) is a chronic multisystem disease.", ar: "داء السكري مرض مزمن يصيب أجهزة متعددة بالجسم.", options: ["True", "False"], answer: 0, note: "True." },
+  { id: "tf31", src: "Final 2026", topic: "Diabetes", type: "tf", q: "Type 1 diabetes mellitus is insulin-dependent diabetes mellitus (IDDM).", ar: "السكري من النوع الأول يعتمد على الإنسولين.", options: ["True", "False"], answer: 0, note: "Book p. 151." },
+  { id: "tf32", src: "Final 2026", topic: "Diabetes", type: "tf", q: "Insulin is the first line of treatment for type 2 diabetes mellitus.", ar: "الإنسولين هو خط العلاج الأول للسكري من النوع الثاني.", options: ["True", "False"], answer: 1, note: "FALSE — lifestyle/diet/exercise first, then oral agents (Book p. 156).", noteAr: "خطأ — نمط الحياة والنظام الغذائي والرياضة أولاً، ثم الأدوية الفموية (الكتاب ص 156)." },
+  { id: "tf33", src: "Final 2026", topic: "Diabetes", type: "tf", q: "Screening for diabetes during pregnancy is recommended between the 12th and 20th weeks of gestation.", ar: "يوصى بفحص سكري الحمل بين الأسبوع 12 و 20 من الحمل.", options: ["True", "False"], answer: 1, note: "FALSE — recommended at 24–28 weeks (Book p. 157).", noteAr: "خطأ — يُوصى به بين الأسبوع 24–28 (الكتاب ص 157)." },
+  { id: "tf34", src: "Final 2026", topic: "Diabetes", type: "tf", q: "Polyphagia means increased appetite.", ar: "بولي فاجيا (Polyphagia) تعني زيادة الشهية.", options: ["True", "False"], answer: 0, note: "Book p. 157." },
+  { id: "tf35", src: "Final 2026", topic: "Hypertension", type: "tf", q: "Hyperlipidemia is more common in people with hypertension.", ar: "ارتفاع الدهون بالدم أكثر شيوعاً لدى مرضى ارتفاع الضغط.", options: ["True", "False"], answer: 0, note: "True." },
+  { id: "tf36", src: "Final 2026", topic: "Pneumonia", type: "tf", q: "Common organisms causing hospital-acquired pneumonia (HAP) include E. coli and Klebsiella.", ar: "من الميكروبات الشائعة المسببة لـ HAP بكتيريا E. coli و Klebsiella.", options: ["True", "False"], answer: 0, note: "True." },
+  { id: "tf37", src: "Final 2026", topic: "Hypertension", type: "tf", q: "Hypertension is sometimes called the silent killer.", ar: "يُسمى ارتفاع ضغط الدم أحياناً بالقاتل الصامت.", options: ["True", "False"], answer: 0, note: "True." },
+  { id: "tf38", src: "Final 2026", topic: "Heart Failure", type: "tf", q: "Jugular venous distention (JVD) is a sign of left ventricular failure.", ar: "احتقان أوردة الرقبة (JVD) علامة على هبوط البطين الأيسر.", options: ["True", "False"], answer: 1, note: "FALSE — JVD is a sign of right-sided HF / systemic congestion.", noteAr: "خطأ — احتقان أوردة الرقبة (JVD) علامة على هبوط القلب الأيمن." },
+  { id: "tf39", src: "Final 2026", topic: "Heart Failure", type: "tf", q: "In right-sided heart failure, failure of the right ventricle results in congestion in peripheral tissues and the viscera.", ar: "في هبوط القلب الأيمن، يؤدي فشل البطين الأيمن إلى احتقان الأنسجة الطرفية والأحشاء.", options: ["True", "False"], answer: 0, note: "True." },
+  { id: "tf40", src: "Final 2026", topic: "COPD", type: "tf", q: "Patients with COPD should perform pursed-lip breathing to slow expiration and prevent collapse of small airways.", ar: "يجب على مرضى COPD ممارسة تنفس الشفاه المزمومة لإبطاء الزفير ومنع انخماص الشعب الصغيرة.", options: ["True", "False"], answer: 0, note: "True." },
+  { id: "tf41", src: "Final 2026", topic: "COPD", type: "tf", q: "FEV1 means the amount of air breathed out in one minute.", ar: "FEV1 تعني كمية الهواء المخرج في دقيقة واحدة.", options: ["True", "False"], answer: 1, note: "FALSE — FEV1 is exhaled in ONE SECOND (Book p. 39).", noteAr: "خطأ — FEV1 تُخرج في ثانية واحدة (الكتاب ص 39)." },
+  { id: "tf42", src: "Final 2026", topic: "Hypertension", type: "tf", q: "Secondary hypertension is elevated blood pressure with a specific cause.", ar: "ارتفاع الضغط الثانوي هو ارتفاع ضغط الدم الناتج عن سبب محدد.", options: ["True", "False"], answer: 0, note: "True." },
+  { id: "tf43", src: "Final 2026", topic: "DVT", type: "tf", q: "Superficial vein thrombosis most commonly occurs in the femoral vein.", ar: "تجلط الأوردة السطحية يحدث غالباً في الوريد الفخذي.", options: ["True", "False"], answer: 1, note: "FALSE — the femoral vein is a deep vein.", noteAr: "خطأ — الوريد الفخذي وريد عميق." },
+  { id: "tf44", src: "Final 2026", topic: "DVT", type: "tf", q: "The patient with DVT should be advised to massage the affected calf muscle.", ar: "يجب نصح مريض DVT بتدليك عضلة السمانة المصابة.", options: ["True", "False"], answer: 1, note: "FALSE — NEVER massage affected calf (PE risk, Book p. 83).", noteAr: "خطأ — لا تدلك أبداً السمانة المصابة (خطر الانسداد الرئوي، الكتاب ص 83)." },
+  { id: "tf45", src: "Final 2026", topic: "Asthma", type: "tf", q: "Asthma is always permanent and irreversible.", ar: "الربو الشعبي دائم وغير قابل للارتجاع دائماً.", options: ["True", "False"], answer: 1, note: "FALSE — asthma is variable and reversible.", noteAr: "خطأ — الربو متغير وقابل للارتجاع." },
+  { id: "tf46", src: "Final 2026", topic: "Asthma", type: "tf", q: "The most important nursing action during an acute asthma attack is to administer a bronchodilator.", ar: "أهم إجراء تمريضي أثناء نوبة الربو الحادة هو إعطاء موسع للشعب الهوائية.", options: ["True", "False"], answer: 0, note: "True." },
+  { id: "tf47", src: "Final 2026", topic: "Angina Pectoris", type: "tf", q: "Stable angina is managed using glyceryl trinitrate for pain relief.", ar: "تُعالج الذبحة المستقرة باستخدام الجليسريل تراي نيترات لتخفيف الألم.", options: ["True", "False"], answer: 0, note: "True." },
+  { id: "tf48", src: "Final 2026", topic: "Angina Pectoris", type: "tf", q: "Variant (Prinzmetal's) angina is caused by coronary artery vasospasm.", ar: "الذبحة المتغيرة (برنزميتال) ناتجة عن تشنج الشريان التاجي.", options: ["True", "False"], answer: 0, note: "True." },
+  { id: "tf49", src: "Final 2026", topic: "Pneumonia", type: "tf", q: "Aspiration pneumonia refers to pulmonary consequences resulting from entry of endogenous or exogenous substances into the lower airway.", ar: "الالتهاب الرئوي الاستنشاقي ينتج عن دخول مواد داخلية أو خارجية للممرات الهوائية السفلية.", options: ["True", "False"], answer: 0, note: "True." },
+  { id: "tf50", src: "Final 2026", topic: "Asthma", type: "tf", q: "Asthma is an infectious disease.", ar: "الربو الشعبي مرض معدٍ.", options: ["True", "False"], answer: 1, note: "FALSE — asthma is a chronic inflammatory airway disease.", noteAr: "خطأ — الربو مرض التهابي مزمن بمجرى الهواء." },
+  { id: "tf51", src: "Final 2026", topic: "Angina Pectoris", type: "tf", q: "Unstable angina is a predictable and consistent pain that occurs on exertion and is relieved by rest and/or nitroglycerin.", ar: "الذبحة غير المستقرة ألم متوقع يحدث مع المجهود ويزول بالراحة أو النيتروجليسرين.", options: ["True", "False"], answer: 1, note: "FALSE — this describes stable angina.", noteAr: "خطأ — هذا وصف الذبحة المستقرة." },
+  { id: "tf52", src: "Final 2026", topic: "Angina Pectoris", type: "tf", q: "The patient experiencing angina is directed to stop all activities and sit or rest in bed in a semi-Fowler's position.", ar: "يُوجه مريض الذبحة الصدرية لإيقاف الأنشطة والجلوس في وضع شبه جالس (semi-Fowler's).", options: ["True", "False"], answer: 0, note: "True." },
+  { id: "tf53", src: "Final 2026", topic: "Pneumonia", type: "tf", q: "Lobar pneumonia means pneumonia affecting multiple lobes in a single lung or both lungs.", ar: "الالتهاب الرئوي الفصي (Lobar) يصيب عدة فصوص في رئة واحدة أو كلتا الرئتين.", options: ["True", "False"], answer: 1, note: "FALSE — lobar affects one lobe; multilobar affects multiple lobes.", noteAr: "خطأ — الفصي يصيب فصاً واحداً؛ متعدد الفصوص يصيب عدة فصوص." },
+  { id: "tf54", src: "Final 2026", topic: "Pneumonia", type: "tf", q: "The symptoms of hospital-acquired pneumonia may occur after 72 hours from admission to hospital.", ar: "قد تظهر أعراض الالتهاب الرئوي المكتسب من المستشفى بعد 72 ساعة من الدخول.", options: ["True", "False"], answer: 0, note: "TRUE — HAP is defined as >48 hours, which includes >72 hours.", noteAr: "صحيح — HAP يُعرّف بأكثر من 48 ساعة، مما يشمل أكثر من 72 ساعة." },
+  { id: "tf55", src: "Final 2026", topic: "DVT", type: "tf", q: "Homan's sign is performed by making the patient dorsiflex the foot.", ar: "تُجرى علامة هومان بجعل المريض يثني القدم للأعلى (dorsiflexion).", options: ["True", "False"], answer: 0, note: "Book p. 83." },
+  { id: "tf56", src: "Final 2026", topic: "Heart Failure", type: "tf", q: "Left-sided heart failure results in pulmonary congestion.", ar: "هبوط القلب الأيسر يؤدي إلى احتقان رئوي.", options: ["True", "False"], answer: 0, note: "True." },
+  { id: "tf57", src: "Final 2026", topic: "Heart Failure", type: "tf", q: "Digoxin should be administered to the patient to improve rest.", ar: "يُعطى الديجوكسين للمريض لتحسين الراحة.", options: ["True", "False"], answer: 1, note: "FALSE — digoxin supports cardiac contractility (Book p. 64).", noteAr: "خطأ — الديجوكسين يدعم انقباض عضلة القلب (الكتاب ص 64)." },
+  { id: "tf58", src: "Final 2026", topic: "Anemia", type: "tf", q: "Hemolytic anemia is caused by decreased production of red blood cells.", ar: "الأنيميا الانحلالية ناتجة عن نقص إنتاج كرات الدم الحمراء.", options: ["True", "False"], answer: 1, note: "FALSE — caused by increased destruction of RBCs.", noteAr: "خطأ — ناتجة عن زيادة تدمير كرات الدم الحمراء." },
+  { id: "tf59", src: "Final 2026", topic: "Anemia", type: "tf", q: "Iron supplementation can cause black stool.", ar: "مكملات الحديد قد تسبب برازاً أسود اللون.", options: ["True", "False"], answer: 0, note: "True — expected benign side effect.", noteAr: "صحيح — عرض جانبي متوقع وغير ضار." },
+  { id: "tf60", src: "Final 2026", topic: "Anemia", type: "tf", q: "Sickle cell anemia can lead to stroke due to occlusion of small blood vessels.", ar: "قد تؤدي أنيميا الخلايا المنجلية لسكتة دماغية بسبب انسداد الأوعية الدموية الصغيرة.", options: ["True", "False"], answer: 0, note: "Book p. 94." }
+];
+
+const COMPLETE_BANK = [
+  { id: "c1", src: "Final 2025", topic: "Pneumonia", type: "complete", q: "________ is an inflammation of the lung parenchyma.", ar: "التهاب أنسجة الرئة (lung parenchyma) يُسمى ________.", a: "Pneumonia", aAr: "الالتهاب الرئوي (Pneumonia)" },
+  { id: "c2", src: "Final 2025", topic: "COPD", type: "complete", q: "________ is a disease state characterized by airflow limitation that is not fully reversible.", ar: "حالة مرضية تتميز بتحدد تدفق الهواء غير القابل للارتجاع بالكامل: ________.", a: "Chronic obstructive pulmonary disease (COPD)", aAr: "مرض الانسداد الرئوي المزمن (COPD)" },
+  { id: "c3", src: "Final 2025", topic: "Hypertension", type: "complete", q: "________ is a cardiovascular disorder often called the silent killer because it is frequently asymptomatic.", ar: "اضطراب قلبي وعائي يُسمى القاتل الصامت لأنه غالباً بدون أعراض: ________.", a: "Hypertension", aAr: "ارتفاع ضغط الدم (Hypertension)" },
+  { id: "c4", src: "Final 2025", topic: "Angina Pectoris", type: "complete", q: "________ is predictable and consistent pain that occurs on exertion and is relieved by rest and/or nitroglycerin.", ar: "ألم متوقع وثابت يحدث عند المجهود ويزول بالراحة أو النيتروجليسرين: ________.", a: "Stable angina", aAr: "الذبحة الصدرية المستقرة (Stable angina)" },
+  { id: "c5", src: "Final 2025", topic: "DVT", type: "complete", q: "________ is an inflammation of a vein deep in the lower extremities accompanied by clot formation, commonly in iliac and femoral veins.", ar: "التهاب وريد عميق بالأطراف السفلية مصحوب بجلطة: ________.", a: "Deep vein thrombosis (DVT)", aAr: "الجلطة الوريدية العميقة (DVT)" },
+  { id: "c6", src: "Final 2025", topic: "DVT", type: "complete", q: "________ is a test used to assess pain in which the patient lies flat with legs straight and dorsiflexes the foot quickly.", ar: "اختبار لتقييم الألم عن طريق ثني القدم للأعلى بسرعة: ________.", a: "Homan's sign", aAr: "علامة هومان (Homan's sign)" },
+  { id: "c7", src: "Final 2025", topic: "Anemia", type: "complete", q: "________ is a type of anemia in which RBCs become rigid, sticky, and shaped like sickles or crescent moons.", ar: "نوع من الأنيميا تصبح فيه كرات الدم الحمراء صلبة وهلالية الشكل: ________.", a: "Sickle cell anemia", aAr: "أنيميا الخلايا المنجلية (Sickle cell anemia)" },
+  { id: "c8", src: "Final 2025", topic: "Peptic Ulcer", type: "complete", q: "________ is the preferred diagnostic procedure for PUD because it allows direct visualization of duodenal mucosa and ulcers.", ar: "الإجراء التشخيصي المفضل لقرحة المعدة لأنه يسمح بالرؤية المباشرة: ________.", a: "Upper GI endoscopy (EGD)", aAr: "منظار الجهاز الهضمي العلوي (Upper GI endoscopy)" },
+  { id: "c9", src: "Final 2025", topic: "Peptic Ulcer", type: "complete", q: "________ is associated with superficial erosion and minimal inflammation with short duration.", ar: "قرحة مرتبطة بتآكل سطحي والتهاب طفيف ومدة قصيرة: ________.", a: "Acute ulcer", aAr: "القرحة الحادة (Acute ulcer)" },
+  { id: "c10", src: "Final 2025", topic: "Intestinal Obstruction", type: "complete", q: "________ is shortening of the colon caused by the movement of one segment of bowel into another.", ar: "قصر القولون نتيجة تداخل جزء من الأمعاء داخل جزء آخر: ________.", a: "Intussusception", aAr: "الانغلاف المعوي (Intussusception)" },
+  { id: "c11", src: "Final 2025", topic: "Cirrhosis", type: "complete", q: "________ is a chronic disease with diffuse destruction and fibrotic regeneration of hepatic cells.", ar: "مرض مزمن يتضمن تدميراً وتليفاً في خلايا الكبد: ________.", a: "Liver cirrhosis", aAr: "تليف الكبد (Liver cirrhosis)" },
+  { id: "c12", src: "Final 2025", topic: "Diabetes", type: "complete", q: "________ is increased thirst as a result of excess fluid loss associated with osmotic diuresis in diabetes.", ar: "زيادة العطش نتيجة فقدان السوائل بسبب إدرار البول الأسموزي في السكري: ________.", a: "Polydipsia", aAr: "العطش الشديد (Polydipsia)" },
+  { id: "c13", src: "Final 2025", topic: "Thyroid", type: "complete", q: "________ is an enlargement of the thyroid gland.", ar: "تضخم الغدة الدرقية يُسمى: ________.", a: "Goiter", aAr: "تضخم الغدة الدرقية (Goiter)" },
+  { id: "c14", src: "Final 2025", topic: "SLE", type: "complete", q: "The hallmark skin rash of SLE appearing on the cheeks and nose is called the ________ rash.", ar: "الطفح الجلدي المميز للذئبة الحمراء على الخدين والأنف يُسمى: ________.", a: "Malar (butterfly) rash", aAr: "الطفح الجلدي على شكل فراشة (Malar rash)" },
+  { id: "c15", src: "Final 2025", topic: "SLE", type: "complete", q: "Patients with SLE should avoid ________ to prevent skin damage and reduce flares.", ar: "يجب على مرضى الذئبة الحمراء تجنب ________ لتقليل النوبات وحماية الجلد.", a: "Sun exposure (UV light)", aAr: "التعرض للشمس / الأشعة فوق البنفسجية" },
+  { id: "c16", src: "High-Yield", topic: "Diabetes", type: "complete", q: "________ means increased urination.", ar: "المصطلح الطبي لزيادة التبول هو: ________.", a: "Polyuria", aAr: "زيادة التبول (Polyuria)" },
+  { id: "c17", src: "High-Yield", topic: "Diabetes", type: "complete", q: "________ means increased appetite / excessive hunger.", ar: "المصطلح الطبي لزيادة الشهية هو: ________.", a: "Polyphagia", aAr: "زيادة الشهية (Polyphagia)" },
+  { id: "c18", src: "High-Yield", topic: "Diabetes", type: "complete", q: "________ tells the average blood sugar level over the past 2 to 3 months.", ar: "التحليل الذي يوضح متوسط السكر في الدم خلال آخر 2–3 أشهر هو: ________.", a: "Hemoglobin A1c (HbA1c)", aAr: "السكر التراكمي (HbA1c)" },
+  { id: "c19", src: "High-Yield", topic: "Diabetes", type: "complete", q: "________ is secreted by pancreatic alpha cells and raises blood glucose level.", ar: "هرمون يُفرز من خلايا ألفا في البنكرياس ويرفع سكر الدم: ________.", a: "Glucagon", aAr: "هرمون الجلوكاجون (Glucagon)" },
+  { id: "c20", src: "High-Yield", topic: "Diabetes", type: "complete", q: "The chronic effect of diabetes on the kidney is mainly a result of ________.", ar: "التأثير المزمن للسكري على الكلى ناتج أساساً عن: ________.", a: "Nephropathy", aAr: "اعتلال الكلى السكري (Nephropathy)" },
+  { id: "c21", src: "High-Yield", topic: "Diabetes", type: "complete", q: "The chronic effect of diabetes on the eyes is mainly a result of ________.", ar: "التأثير المزمن للسكري على العين ناتج أساساً عن: ________.", a: "Retinopathy", aAr: "اعتلال الشبكية السكري (Retinopathy)" },
+  { id: "c22", src: "High-Yield", topic: "Anemia", type: "complete", q: "________ is a condition where the bone marrow does not produce enough blood cells.", ar: "حالة يفشل فيها نخاع العظم في إنتاج خلايا دم كافية: ________.", a: "Aplastic anemia", aAr: "الأنيميا اللاتنسجية (Aplastic anemia)" },
+  { id: "c23", src: "High-Yield", topic: "Intestinal Obstruction", type: "complete", q: "________ is a physical block to passage of intestinal contents without disturbing blood supply.", ar: "انسداد مادي يمنع مرور محتويات الأمعاء دون تعطيل الإمداد الدموي: ________.", a: "Mechanical obstruction", aAr: "الانسداد الميكانيكي (Mechanical obstruction)" },
+  { id: "c24", src: "High-Yield", topic: "Intestinal Obstruction", type: "complete", q: "________ is an intestinal obstruction that compromises blood supply leading to gangrene.", ar: "انسداد يعطل الإمداد الدموي للأمعاء ويؤدي للغرغرينا: ________.", a: "Strangulation", aAr: "الاختناق المعوي (Strangulation)" },
+  { id: "c25", src: "High-Yield", topic: "Cirrhosis", type: "complete", q: "________ is a common complication of portal hypertension in cirrhosis that can cause severe bleeding.", ar: "مضاعفة شائعة لارتفاع ضغط الوريد البابي في تليف الكبد: ________.", a: "Esophageal varices", aAr: "دوالي المريء (Esophageal varices)" },
+  { id: "c26", src: "High-Yield", topic: "Thyroid", type: "complete", q: "Accidental removal of parathyroid glands during total thyroidectomy causes ________.", ar: "الإزالة العرضية للغدد الجار درقية أثناء استئصال الدرقية تسبب: ________.", a: "Hypocalcemic tetany", aAr: "تكزز نقص الكالسيوم (Hypocalcemic tetany)" },
+  { id: "c27", src: "High-Yield", topic: "Thyroid", type: "complete", q: "Total vocal cord paralysis results in ________ (loss of voice).", ar: "الشلل الكامل للأحبال الصوتية يؤدي إلى فقدان الصوت ويُسمى: ________.", a: "Aphonia", aAr: "فقدان الصوت (Aphonia)" },
+  { id: "c28", src: "High-Yield", topic: "COPD", type: "complete", q: "Patients with COPD should perform ________ breathing to slow expiration and prevent small airway collapse.", ar: "التمرين التنفسي الموصى به لمرضى COPD لإبطاء الزفير: ________.", a: "Pursed-lip breathing", aAr: "تنفس الشفاه المزمومة (Pursed-lip breathing)" },
+  { id: "c29", src: "High-Yield", topic: "COPD", type: "complete", q: "________ means the amount of air forcefully exhaled in ONE SECOND.", ar: "كمية الهواء المخرج قسراً في ثانية واحدة تُسمى: ________.", a: "FEV1", aAr: "حجم الزفير القسري في ثانية واحدة (FEV1)" },
+  { id: "c30", src: "High-Yield", topic: "Diabetes", type: "complete", q: "________ is a type of diabetes that occurs during pregnancy.", ar: "نوع السكري الذي يحدث أثناء الحمل هو: ________.", a: "Gestational diabetes", aAr: "سكري الحمل (Gestational diabetes)" }
+];
+
+const LIST_BANK = [
+  { id: "l1", src: "Final 2025", topic: "Pneumonia", type: "list", q: "List three preventive measures for pneumonia.", ar: "اذكر ثلاثة إجراءات للوقاية من الالتهاب الرئوي.", items: ["Promote coughing and expectoration of secretions", "Encourage smoking cessation", "Promote frequent turning, early ambulation, breathing exercises, and oral hygiene"] },
+  { id: "l2", src: "Final 2025", topic: "COPD", type: "list", q: "List three complications of COPD.", ar: "اذكر ثلاث مضاعفات لمرض الانسداد الرئوي المزمن (COPD).", items: ["Respiratory failure", "Pulmonary hypertension", "Cor pulmonale (right-sided heart failure)"] },
+  { id: "l3", src: "Final 2025", topic: "Asthma", type: "list", q: "List three types of bronchial asthma.", ar: "اذكر ثلاثة أنواع للربو الشعبي.", items: ["Allergic (extrinsic) asthma", "Idiopathic (non-allergic / intrinsic) asthma", "Mixed asthma"] },
+  { id: "l4", src: "Final 2025", topic: "Angina Pectoris", type: "list", q: "List three clinical manifestations of angina pectoris.", ar: "اذكر ثلاثة أعراض إكلينيكية للذبحة الصدرية.", items: ["Retrosternal chest discomfort or pressure", "Pain radiating to neck, jaw, shoulders, or inner upper arm", "Dyspnea, pallor, diaphoresis, or dizziness"] },
+  { id: "l5", src: "Final 2025", topic: "Anemia", type: "list", q: "List three causes of iron-deficiency anemia.", ar: "اذكر ثلاثة أسباب لأنيميا نقص الحديد.", items: ["Inadequate dietary iron intake", "Impaired iron absorption (malabsorption)", "Blood loss"] },
+  { id: "l6", src: "Final 2025", topic: "Anemia", type: "list", q: "List three nursing diagnoses for patients with anemia.", ar: "اذكر ثلاثة تشخيصات تمريضية لمرضى الأنيميا.", items: ["Fatigue related to decreased hemoglobin and reduced O2-carrying capacity", "Imbalanced nutrition: less than body requirements", "Ineffective tissue perfusion related to decreased hemoglobin"] },
+  { id: "l7", src: "Final 2025", topic: "Peptic Ulcer", type: "list", q: "List three nursing interventions for fluid volume deficit related to peptic ulcer disease.", ar: "اذكر ثلاثة تدخلات تمريضية لنقص حجم السوائل في قرحة المعدة.", items: ["Monitor intake and output (I&O)", "Monitor vital signs and observe for bleeding (check Hb/Hct)", "Administer prescribed IV fluids and blood products as indicated"] },
+  { id: "l8", src: "Final 2025", topic: "Intestinal Obstruction", type: "list", q: "List three causes of intestinal obstruction.", ar: "اذكر ثلاثة أسباب للانسداد المعوي.", items: ["Adhesions", "Hernia", "Tumors"] },
+  { id: "l9", src: "Final 2025", topic: "Diabetes", type: "list", q: "List three classifications of diabetes mellitus.", ar: "اذكر ثلاثة تصنيفات لمرض السكري.", items: ["Type 1 diabetes mellitus (IDDM)", "Type 2 diabetes mellitus (NIDDM)", "Gestational diabetes mellitus"] },
+  { id: "l10", src: "Final 2025", topic: "Thyroid", type: "list", q: "List three indications of thyroidectomy.", ar: "اذكر ثلاثة دواعي لاستئصال الغدة الدرقية.", items: ["Thyroid cancer", "Large goiter causing discomfort or difficulty breathing/swallowing", "Goiter associated with hyperthyroidism"] },
+  { id: "l11", src: "High-Yield", topic: "DVT", type: "list", q: "List the three components of Virchow's triad.", ar: "اذكر العناصر الثلاثة لثالوث فيرشو (Virchow's triad).", items: ["Venous stasis (slow blood flow)", "Endothelial (vessel wall) injury", "Hypercoagulability"] },
+  { id: "l12", src: "High-Yield", topic: "Hypertension", type: "list", q: "List three modifiable risk factors for hypertension.", ar: "اذكر ثلاثة عوامل خطر قابلة للتعديل لارتفاع ضغط الدم.", items: ["Sedentary lifestyle / physical inactivity", "Smoking / tobacco use", "High sodium intake / obesity"] },
+  { id: "l13", src: "High-Yield", topic: "Hypertension", type: "list", q: "List three non-modifiable risk factors for hypertension.", ar: "اذكر ثلاثة عوامل خطر غير قابلة للتعديل لارتفاع ضغط الدم.", items: ["Age", "Family history / genetics", "Gender / race"] },
+  { id: "l14", src: "High-Yield", topic: "Heart Failure", type: "list", q: "List three signs of right-sided heart failure.", ar: "اذكر ثلاث علامات لهبوط القلب الأيمن.", items: ["Peripheral edema and weight gain", "Jugular venous distention (JVD)", "Ascites, hepatomegaly, and decreased urine output"] },
+  { id: "l15", src: "High-Yield", topic: "Heart Failure", type: "list", q: "List three signs of left-sided heart failure.", ar: "اذكر ثلاث علامات لهبوط القلب الأيسر.", items: ["Dyspnea and orthopnea", "Pulmonary crackles / cough with frothy sputum", "Fatigue and paroxysmal nocturnal dyspnea (PND)"] },
+  { id: "l16", src: "High-Yield", topic: "Cirrhosis", type: "list", q: "List three complications of hepatic cirrhosis / portal hypertension.", ar: "اذكر ثلاث مضاعفات لتليف الكبد وارتفاع ضغط الوريد البابي.", items: ["Esophageal varices (bleeding)", "Ascites and peripheral edema", "Hepatic encephalopathy"] },
+  { id: "l17", src: "High-Yield", topic: "Diabetes", type: "list", q: "List three causes of hypoglycemia.", ar: "اذكر ثلاثة أسباب لهبوط السكر في الدم.", items: ["Too much insulin dose", "Too much exercise", "Skipped or delayed meal"] },
+  { id: "l18", src: "High-Yield", topic: "Diabetes", type: "list", q: "List three signs and symptoms of hypoglycemia.", ar: "اذكر ثلاث علامات وأعراض لهبوط السكر في الدم.", items: ["Sweating / cold, clammy skin", "Tremors and tachycardia", "Dizziness, weakness, or confusion"] },
+  { id: "l19", src: "High-Yield", topic: "Diabetes", type: "list", q: "List the three classic signs of diabetes mellitus (The 3 Ps).", ar: "اذكر العلامات الكلاسيكية الثلاث لمرض السكري (3 Ps).", items: ["Polyuria (increased urination)", "Polydipsia (increased thirst)", "Polyphagia (increased appetite)"] },
+  { id: "l20", src: "High-Yield", topic: "SLE", type: "list", q: "List three clinical manifestations of Systemic Lupus Erythematosus (SLE).", ar: "اذكر ثلاثة أعراض إكلينيكية للذئبة الحمراء (SLE).", items: ["Malar (butterfly) skin rash", "Proteinuria (renal involvement)", "Thrombocytopenia / joint stiffness / photosensitivity"] }
+];
+
+// Trim/select exact bank sizes: 60 MCQ, 60 T/F, 30 Complete, 20 List
+const HIGH_YIELD_MCQ = MCQ_BANK.slice(0, 60);
+const HIGH_YIELD_TF = TF_BANK.slice(0, 60);
+const ALL_ITEMS = [...HIGH_YIELD_MCQ, ...HIGH_YIELD_TF, ...COMPLETE_BANK, ...LIST_BANK];
+const ITEM_MAP = {};
+ALL_ITEMS.forEach(item => { ITEM_MAP[item.id] = item; });
+
+// Build 80-Q Mock Decks (40 MCQ + 20 T/F + 10 Complete + 10 List)
+const PAST_MOCK_80 = [
+  ...HIGH_YIELD_MCQ.slice(0, 40),
+  ...HIGH_YIELD_TF.slice(0, 20),
+  ...COMPLETE_BANK.slice(0, 10),
+  ...LIST_BANK.slice(0, 10)
+];
+const CORE_MOCK_80 = [
+  ...HIGH_YIELD_MCQ.slice(20, 60),
+  ...HIGH_YIELD_TF.slice(40, 60),
+  ...COMPLETE_BANK.slice(20, 30),
+  ...LIST_BANK.slice(10, 20)
+];
+
+// =========================================================================
+// STATE & STORAGE
+// =========================================================================
+const STORE_KEY = "adult_nursing_hub_mahmoud_v3";
+const state = {
+  view: "home", // home | quiz | summary | weak
+  dark: true,
+  showAr: false,
+  mode: "practice", // practice | exam
+  typeFilter: "all", // all | mcq | tf | complete | list
+  shuffle: true,
+
+  deckKey: null,
+  deckTitle: "",
+  deckItems: [],
+  idx: 0,
+  answers: {}, // { id: optionIndex or "knew" | "review" }
+  revealed: {}, // { id: true }
+
+  weakSpots: {}, // { id: { topic, ts } }
+  starred: {},   // { id: true }
+  weakTab: "wrong"
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+  if (typeof saved.dark === "boolean") state.dark = saved.dark;
+  if (typeof saved.showAr === "boolean") state.showAr = saved.showAr;
+  if (saved.weakSpots) state.weakSpots = saved.weakSpots;
+  if (saved.starred) state.starred = saved.starred;
+} catch (e) {}
+
+function saveStore() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      dark: state.dark,
+      showAr: state.showAr,
+      weakSpots: state.weakSpots,
+      starred: state.starred
+    }));
+  } catch (e) {}
+}
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(() => el.classList.remove("show"), 1900);
+}
+
+function shuffleArr(arr) {
+  const out = arr.slice();
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+function applyThemeAndLang() {
+  document.documentElement.classList.toggle("light", !state.dark);
+  document.body.classList.toggle("hide-ar", !state.showAr);
+  document.getElementById("themeIcon").textContent = state.dark ? "☀️" : "🌙";
+  const arBtn = document.getElementById("arToggleBtn");
+  arBtn.classList.toggle("active", state.showAr);
+  document.getElementById("arToggleLabel").textContent = state.showAr ? "AR ✓" : "AR / EN";
+}
+
+function getWeakIds() {
+  return Object.keys(state.weakSpots).filter(id => ITEM_MAP[id]);
+}
+function getStarIds() {
+  return Object.keys(state.starred).filter(id => state.starred[id] && ITEM_MAP[id]);
+}
+
+function startDeck(key) {
+  let raw = [];
+  let title = "";
+  if (key === "past80") { raw = PAST_MOCK_80; title = "Past Exams Mock (80 Qs)"; }
+  else if (key === "core80") { raw = CORE_MOCK_80; title = "Core Final Mock (80 Qs)"; }
+  else if (key === "mcq60") { raw = HIGH_YIELD_MCQ; title = "High-Yield MCQ Bank"; }
+  else if (key === "tf60") { raw = HIGH_YIELD_TF; title = "High-Yield True / False"; }
+  else if (key === "comp30") { raw = COMPLETE_BANK; title = "Complete / Definitions"; }
+  else if (key === "list20") { raw = LIST_BANK; title = "List & Essay Bank"; }
+  else if (key === "weak") {
+    raw = getWeakIds().map(id => ITEM_MAP[id]);
+    title = "My Weak Spots";
+    if (!raw.length) { toast("No weak spots yet!"); return; }
+  } else if (key === "starred") {
+    raw = getStarIds().map(id => ITEM_MAP[id]);
+    title = "Starred Questions";
+    if (!raw.length) { toast("No starred questions yet!"); return; }
+  }
+
+  let items = raw.slice();
+  if (key !== "weak" && key !== "starred" && state.typeFilter !== "all") {
+    const filtered = items.filter(x => x.type === state.typeFilter);
+    if (filtered.length) items = filtered;
+    else { toast("No items match that filter in this deck"); return; }
+  }
+  if (state.shuffle) items = shuffleArr(items);
+
+  state.deckKey = key;
+  state.deckTitle = title;
+  state.deckItems = items;
+  state.idx = 0;
+  state.answers = {};
+  state.revealed = {};
+  state.view = "quiz";
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function countScore() {
+  let correct = 0;
+  let answered = 0;
+  state.deckItems.forEach(q => {
+    const a = state.answers[q.id];
+    if (a === undefined) return;
+    answered++;
+    if (q.type === "mcq" || q.type === "tf") {
+      if (a === q.answer) correct++;
+    } else if (a === "knew") {
+      correct++;
+    }
+  });
+  return { correct, answered };
+}
+
+// =========================================================================
+// VIEWS
+// =========================================================================
+function renderHome() {
+  const weakCount = getWeakIds().length;
+  const starCount = getStarIds().length;
+
+  return `
+    <section>
+      <div class="hero">
+        <div class="brand-frame">
+          <div class="brand-inner">
+            <span>✨</span>
+            <span class="brand-name">Mr. Mahmoud Ali</span>
+            <span>✨</span>
+          </div>
+        </div>
+        <h1 class="hero-title">Adult Nursing I · Final Exam Hub</h1>
+        <p class="hero-sub">High-yield questions extracted from Mid 2025, Final 2024, Final 2025 &amp; Final 2026 PDFs.</p>
+      </div>
+
+      <div class="controls">
+        <div class="seg-toggle">
+          <button type="button" class="seg-btn ${state.mode === 'practice' ? 'active' : ''}" data-mode="practice">
+            Practice (instant feedback)
+          </button>
+          <button type="button" class="seg-btn ${state.mode === 'exam' ? 'active' : ''}" data-mode="exam">
+            Exam (results at the end)
+          </button>
+        </div>
+
+        <div class="filter-row">
+          <div class="pill-group">
+            ${[["all","All"],["mcq","MCQ"],["tf","True / False"],["complete","Complete"],["list","List / Essay"]].map(([k, lbl]) => `
+              <button type="button" class="pill-btn ${state.typeFilter === k ? 'active' : ''}" data-filter="${k}">${lbl}</button>
+            `).join("")}
+          </div>
+          <label class="shuffle-label">
+            <input type="checkbox" id="shuffleChk" ${state.shuffle ? "checked" : ""} />
+            Shuffle
+          </label>
+        </div>
+      </div>
+
+      <div class="deck-grid">
+        <button type="button" class="deck-card" data-start="past80">
+          <div class="accent-bar" style="background:#3b82f6"></div>
+          <div class="deck-top">
+            <span class="deck-icon">📝</span>
+            <span class="deck-badge">80 Qs</span>
+          </div>
+          <div class="deck-title">Past Exams Mock (80 Qs)</div>
+          <div class="deck-sub">40 MCQ · 20 True/False · 20 Complete &amp; List (Mid 2025, Final 2024/2025/2026)</div>
+          <div class="deck-cta" style="color:#60a5fa">Start →</div>
+        </button>
+
+        <button type="button" class="deck-card" data-start="core80">
+          <div class="accent-bar" style="background:#10b981"></div>
+          <div class="deck-top">
+            <span class="deck-icon">🎓</span>
+            <span class="deck-badge">80 Qs</span>
+          </div>
+          <div class="deck-title">Core Final Mock (80 Qs)</div>
+          <div class="deck-sub">40 MCQ · 20 True/False · 20 Complete &amp; List (Covering all lectures)</div>
+          <div class="deck-cta" style="color:#34d399">Start →</div>
+        </button>
+
+        <button type="button" class="deck-card" data-start="mcq60">
+          <div class="accent-bar" style="background:#8b5cf6"></div>
+          <div class="deck-top">
+            <span class="deck-icon">🎯</span>
+            <span class="deck-badge">${HIGH_YIELD_MCQ.length} Qs</span>
+          </div>
+          <div class="deck-title">High-Yield MCQ Bank (60 Qs)</div>
+          <div class="deck-sub">60 carefully verified multiple choice questions with explanations</div>
+          <div class="deck-cta" style="color:#a78bfa">Start →</div>
+        </button>
+
+        <button type="button" class="deck-card" data-start="tf60">
+          <div class="accent-bar" style="background:#06b6d4"></div>
+          <div class="deck-top">
+            <span class="deck-icon">⚖️</span>
+            <span class="deck-badge">${HIGH_YIELD_TF.length} Qs</span>
+          </div>
+          <div class="deck-title">High-Yield True / False (60 Qs)</div>
+          <div class="deck-sub">60 verified T/F statements — includes textbook vs exam notes</div>
+          <div class="deck-cta" style="color:#22d3ee">Start →</div>
+        </button>
+
+        <button type="button" class="deck-card" data-start="comp30">
+          <div class="accent-bar" style="background:#f59e0b"></div>
+          <div class="deck-top">
+            <span class="deck-icon">✍️</span>
+            <span class="deck-badge">${COMPLETE_BANK.length} Qs</span>
+          </div>
+          <div class="deck-title">Complete / Definitions (30 Qs)</div>
+          <div class="deck-sub">30 key fill-in-the-blank definitions with revealable answers</div>
+          <div class="deck-cta" style="color:#fbbf24">Start →</div>
+        </button>
+
+        <button type="button" class="deck-card" data-start="list20">
+          <div class="accent-bar" style="background:#f43f5e"></div>
+          <div class="deck-top">
+            <span class="deck-icon">📋</span>
+            <span class="deck-badge">${LIST_BANK.length} Qs</span>
+          </div>
+          <div class="deck-title">List &amp; Essay Bank (20 Qs)</div>
+          <div class="deck-sub">20 high-yield list questions (Causes, Complications, Types, Interventions)</div>
+          <div class="deck-cta" style="color:#fb7185">Start →</div>
+        </button>
+
+        <button type="button" class="deck-card span-wide" data-open-weak="1">
+          <div class="accent-bar" style="background:#f97316"></div>
+          <div class="deck-top">
+            <span class="deck-icon">⚡</span>
+            <span class="deck-badge" style="background:rgba(249,115,22,0.16);color:#fb923c">${weakCount} weak · ${starCount} starred</span>
+          </div>
+          <div class="deck-title">My Weak Spots</div>
+          <div class="deck-sub">Auto-tracked wrong answers &amp; bookmarked questions saved locally. Review weakest topics and retry ONLY your missed questions.</div>
+          <div class="deck-cta" style="color:#fb923c">Review &amp; Retry →</div>
+        </button>
+      </div>
+    </section>
+  `;
+}
+
+function renderQuiz() {
+  const deck = state.deckItems;
+  const q = deck[state.idx];
+  const ans = state.answers[q.id];
+  const isAnswered = ans !== undefined;
+  const isStar = !!state.starred[q.id];
+  const isObj = q.type === "mcq" || q.type === "tf";
+  const showFb = state.mode === "practice" && isAnswered && isObj;
+  const isRev = !!state.revealed[q.id];
+  const { correct } = countScore();
+
+  return `
+    <div class="slide-wrap">
+      <div class="q-meta">
+        <div class="chip-row">
+          <span class="chip">Question ${state.idx + 1} of ${deck.length}</span>
+          <span class="chip green">Score: ${correct}</span>
+          <span class="chip gray">${q.topic}</span>
+          <span class="chip amber">${q.src}</span>
+        </div>
+        <button type="button" class="icon-btn ${isStar ? 'active' : ''}" data-star="${q.id}">
+          ${isStar ? "★ Starred" : "☆ Star"}
+        </button>
+      </div>
+
+      <div class="q-card">
+        <div class="q-text">${q.q}</div>
+        <div class="ar-block">${q.ar}</div>
+
+        ${isObj ? `
+          <div class="options">
+            ${q.options.map((opt, oi) => {
+              let cls = "opt-btn";
+              let icon = "";
+              if (showFb) {
+                if (oi === q.answer) { cls += " correct"; icon = "✅"; }
+                else if (oi === ans) { cls += " wrong"; icon = "❌"; }
+              } else if (isAnswered && oi === ans) {
+                cls += " selected";
+              }
+              const key = q.type === "tf" ? (oi === 0 ? "T" : "F") : String.fromCharCode(65 + oi);
+              return `
+                <button type="button" class="${cls}" data-pick="${oi}">
+                  <span class="opt-left">
+                    <span class="opt-key">${key}</span>
+                    <span class="opt-text-wrap">
+                      <span>${opt}</span>
+                      ${q.type === "tf"
+                        ? `<span class="opt-ar-sub">${oi === 0 ? "صح" : "خطأ"}</span>`
+                        : (q.optionsAr && q.optionsAr[oi] ? `<span class="opt-ar-sub">${q.optionsAr[oi]}</span>` : "")}
+                    </span>
+                  </span>
+                  <span>${icon}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+          ${showFb && q.note ? `<div class="note-box"><strong>Reference Note:</strong> ${q.note}${q.noteAr ? `<div class="ar-block">${q.noteAr}</div>` : ""}</div>` : ""}
+        ` : `
+          ${isRev ? `
+            <div class="answer-panel">
+              <div class="chip green" style="align-self:flex-start">Verified Answer</div>
+              ${q.type === "complete"
+                ? `<div style="font-size:18px;font-weight:800;color:#34d399">${q.a}</div>${q.aAr ? `<div class="ar-block">${q.aAr}</div>` : ""}`
+                : `<ul>${q.items.map((it, idx) => `<li>${it}${q.itemsAr && q.itemsAr[idx] ? `<div class="opt-ar-sub">${q.itemsAr[idx]}</div>` : ""}</li>`).join("")}</ul>`
+              }
+            </div>
+            <div class="grade-row">
+              <button type="button" class="btn btn-success" data-self="knew">I knew it ✓</button>
+              <button type="button" class="btn btn-danger" data-self="review">Need review ✗</button>
+            </div>
+          ` : `
+            <button type="button" class="btn btn-primary" id="revealBtn" style="width:100%;padding:14px">
+              Show Answer
+            </button>
+          `}
+        `}
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" id="prevBtn" ${state.idx === 0 ? "disabled" : ""}>← Prev</button>
+          ${state.idx === deck.length - 1
+            ? `<button type="button" class="btn btn-success" id="finishBtn">Finish &amp; See Results →</button>`
+            : `<button type="button" class="btn btn-primary" id="nextBtn">Next →</button>`
+          }
+        </div>
+      </div>
+
+      <div class="dots">
+        ${deck.map((item, di) => {
+          const a = state.answers[item.id];
+          let cls = "dot";
+          if (di === state.idx) cls += " cur";
+          if (a !== undefined) {
+            if (state.mode === "practice" && (item.type === "mcq" || item.type === "tf")) {
+              cls += (a === item.answer ? " ok" : " bad");
+            } else if (item.type === "complete" || item.type === "list") {
+              cls += (a === "knew" ? " ok" : " bad");
+            } else {
+              cls += " ans";
+            }
+          }
+          return `<button type="button" class="${cls}" data-jump="${di}">${di + 1}</button>`;
+        }).join("")}
+      </div>
+
+      <div class="brand-under-dots">
+        <div class="brand-frame">
+          <div class="brand-inner">
+            <span>✨</span>
+            <span class="brand-name">Mr. Mahmoud Ali</span>
+            <span>✨</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderSummary() {
+  const deck = state.deckItems;
+  const { correct } = countScore();
+  const total = deck.length;
+  const wrongItems = deck.filter(q => {
+    const a = state.answers[q.id];
+    if (q.type === "mcq" || q.type === "tf") return a !== undefined && a !== q.answer;
+    return a === "review";
+  });
+  const pct = total ? Math.round((correct / total) * 100) : 0;
+  const circ = 2 * Math.PI * 48;
+  const offset = circ - (pct / 100) * circ;
+
+  return `
+    <div class="slide-wrap">
+      <div class="q-card" style="text-align:center">
+        <div class="stat-ring">
+          <svg width="116" height="116" viewBox="0 0 116 116" style="transform:rotate(-90deg)">
+            <circle cx="58" cy="58" r="48" stroke="rgba(148,163,184,0.2)" stroke-width="10" fill="none" />
+            <circle cx="58" cy="58" r="48" stroke="${pct >= 75 ? '#10b981' : pct >= 50 ? '#f59e0b' : '#f43f5e'}" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" />
+          </svg>
+          <div class="stat-ring-text">
+            <div style="font-size:26px;font-weight:900">${pct}%</div>
+            <div style="font-size:11px;color:var(--muted);font-weight:700">${correct}/${total}</div>
+          </div>
+        </div>
+
+        <div>
+          <h2 style="font-size:24px;font-weight:900">${pct >= 80 ? "Excellent Work!" : pct >= 60 ? "Good Progress!" : "Keep Revising!"}</h2>
+          <p style="font-size:13.5px;color:var(--muted);margin-top:4px">${state.deckTitle} · ${correct} correct · ${wrongItems.length} wrong</p>
+        </div>
+
+        <div class="btn-row" style="justify-content:center">
+          ${wrongItems.length ? `<button type="button" class="btn btn-danger" data-start="weak">Retry Weak Spots (${wrongItems.length}) →</button>` : ""}
+          <button type="button" class="btn btn-ghost" id="goHomeBtn">← Back to Hub</button>
+        </div>
+      </div>
+
+      ${wrongItems.length ? `
+        <div class="q-card" style="gap:12px">
+          <h3 style="font-size:16px;font-weight:800">Missed Questions (${wrongItems.length})</h3>
+          ${wrongItems.map(q => `
+            <div class="mini-card">
+              <div class="chip-row">
+                <span class="chip">${q.topic}</span>
+                <span class="chip gray">${q.src}</span>
+              </div>
+              <div style="font-size:14px;font-weight:700">${q.q}</div>
+              <div class="ar-block">${q.ar}</div>
+              <div style="font-size:13px;font-weight:800;color:#34d399">
+                ✓ ${q.type === "mcq" || q.type === "tf" ? q.options[q.answer] : q.type === "complete" ? q.a : q.items.join(" · ")}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      ` : ""}
+    </div>
+  `;
+}
+
+function renderWeakView() {
+  const weakIds = getWeakIds();
+  const starIds = getStarIds();
+  const activeIds = state.weakTab === "wrong" ? weakIds : starIds;
+
+  // Topic breakdown for weak spots
+  const topicCount = {};
+  weakIds.forEach(id => {
+    const t = ITEM_MAP[id].topic;
+    topicCount[t] = (topicCount[t] || 0) + 1;
+  });
+  const sortedTopics = Object.entries(topicCount).sort((a, b) => b[1] - a[1]);
+  const maxC = sortedTopics.length ? sortedTopics[0][1] : 1;
+
+  return `
+    <div class="slide-wrap">
+      <div class="q-card">
+        <div class="btn-row">
+          <div>
+            <h2 style="font-size:22px;font-weight:900">⚡ My Weak Spots</h2>
+            <p style="font-size:13px;color:var(--muted)">Wrong answers and starred questions saved on this device.</p>
+          </div>
+          ${weakIds.length ? `<button type="button" class="btn btn-ghost" id="clearWeakBtn" style="font-size:12px;padding:7px 12px">Clear All</button>` : ""}
+        </div>
+
+        <div class="btn-row" style="justify-content:flex-start">
+          <button type="button" class="btn btn-danger" data-start="weak" ${weakIds.length ? "" : "disabled"}>
+            Retry Wrong Only (${weakIds.length}) →
+          </button>
+          <button type="button" class="btn btn-ghost" data-start="starred" ${starIds.length ? "" : "disabled"}>
+            Practice Starred (${starIds.length}) →
+          </button>
+        </div>
+
+        ${sortedTopics.length ? `
+          <div style="display:flex;flex-direction:column;gap:10px;padding-top:10px;border-top:1px solid var(--border)">
+            <div style="font-size:12.5px;font-weight:800;color:var(--muted)">Weakest Topics Breakdown</div>
+            ${sortedTopics.map(([topic, cnt]) => `
+              <div class="stat-bar-row">
+                <div class="stat-bar-head"><span>${topic}</span><span style="color:#fb7185">${cnt} missed</span></div>
+                <div class="stat-bar-track">
+                  <div class="stat-bar-fill" style="width:${Math.round((cnt / maxC) * 100)}%;background:linear-gradient(90deg,#f97316,#f43f5e)"></div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
+      </div>
+
+      <div class="pill-group" style="align-self:flex-start">
+        <button type="button" class="pill-btn ${state.weakTab === 'wrong' ? 'active' : ''}" data-wtab="wrong">Wrong (${weakIds.length})</button>
+        <button type="button" class="pill-btn ${state.weakTab === 'starred' ? 'active' : ''}" data-wtab="starred">Starred (${starIds.length})</button>
+      </div>
+
+      ${activeIds.length ? activeIds.map(id => {
+        const q = ITEM_MAP[id];
+        return `
+          <div class="mini-card">
+            <div class="chip-row">
+              <span class="chip">${q.topic}</span>
+              <span class="chip gray">${q.src}</span>
+            </div>
+            <div style="font-size:14.5px;font-weight:700">${q.q}</div>
+            <div class="ar-block">${q.ar}</div>
+            <div style="font-size:13px;font-weight:800;color:#34d399">
+              ✓ ${q.type === "mcq" || q.type === "tf" ? q.options[q.answer] : q.type === "complete" ? q.a : q.items.join(" · ")}
+            </div>
+          </div>
+        `;
+      }).join("") : `
+        <div class="q-card" style="text-align:center;color:var(--muted)">
+          <div style="font-size:32px">${state.weakTab === "wrong" ? "🎉" : "⭐"}</div>
+          <div style="font-weight:700">${state.weakTab === "wrong" ? "No wrong answers recorded yet." : "Tap ☆ Star on any question to save it here."}</div>
+        </div>
+      `}
+    </div>
+  `;
+}
+
+// =========================================================================
+// MAIN RENDER & EVENTS
+// =========================================================================
+function render() {
+  const topLeft = document.getElementById("topLeft");
+  const progWrap = document.getElementById("progressWrap");
+  const progFill = document.getElementById("progressFill");
+
+  if (state.view === "home") {
+    topLeft.innerHTML = `<span style="font-size:13px;font-weight:800;color:var(--muted)">Adult I Hub</span>`;
+    progWrap.classList.add("hidden");
+  } else {
+    topLeft.innerHTML = `
+      <button type="button" class="icon-btn" id="backHubBtn">← Back to Hub</button>
+      <span style="font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+        ${state.view === "quiz" ? state.deckTitle : state.view === "summary" ? "Summary" : "My Weak Spots"}
+      </span>
+    `;
+    if (state.view === "quiz" && state.deckItems.length) {
+      progWrap.classList.remove("hidden");
+      progFill.style.width = `${((state.idx + 1) / state.deckItems.length) * 100}%`;
+    } else {
+      progWrap.classList.add("hidden");
+    }
+  }
+
+  const root = document.getElementById("appRoot");
+  if (state.view === "home") root.innerHTML = renderHome();
+  else if (state.view === "quiz") root.innerHTML = renderQuiz();
+  else if (state.view === "summary") root.innerHTML = renderSummary();
+  else if (state.view === "weak") root.innerHTML = renderWeakView();
+
+  applyThemeAndLang();
+  bindEvents();
+}
+
+function bindEvents() {
+  const back = document.getElementById("backHubBtn");
+  if (back) back.addEventListener("click", () => { state.view = "home"; render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  const goHome = document.getElementById("goHomeBtn");
+  if (goHome) goHome.addEventListener("click", () => { state.view = "home"; render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => { state.mode = b.dataset.mode; render(); }));
+  document.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => { state.typeFilter = b.dataset.filter; render(); }));
+  const chk = document.getElementById("shuffleChk");
+  if (chk) chk.addEventListener("change", () => { state.shuffle = chk.checked; });
+
+  document.querySelectorAll("[data-start]").forEach(b => b.addEventListener("click", () => startDeck(b.dataset.start)));
+  document.querySelectorAll("[data-open-weak]").forEach(b => b.addEventListener("click", () => { state.view = "weak"; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }));
+
+  // Quiz MCQ/TF pick
+  document.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => {
+    const oi = parseInt(b.dataset.pick, 10);
+    const q = state.deckItems[state.idx];
+    state.answers[q.id] = oi;
+    if (oi === q.answer) {
+      delete state.weakSpots[q.id];
+    } else {
+      state.weakSpots[q.id] = { topic: q.topic, ts: Date.now() };
+    }
+    saveStore();
+    render();
+  }));
+
+  // Complete / List reveal & self-grade
+  const revBtn = document.getElementById("revealBtn");
+  if (revBtn) revBtn.addEventListener("click", () => {
+    const q = state.deckItems[state.idx];
+    state.revealed[q.id] = true;
+    render();
+  });
+  document.querySelectorAll("[data-self]").forEach(b => b.addEventListener("click", () => {
+    const val = b.dataset.self;
+    const q = state.deckItems[state.idx];
+    state.answers[q.id] = val;
+    if (val === "knew") {
+      delete state.weakSpots[q.id];
+      toast("Marked as known ✓");
+    } else {
+      state.weakSpots[q.id] = { topic: q.topic, ts: Date.now() };
+      toast("Added to My Weak Spots");
+    }
+    saveStore();
+    if (state.idx < state.deckItems.length - 1) state.idx++;
+    render();
+  }));
+
+  // Star
+  document.querySelectorAll("[data-star]").forEach(b => b.addEventListener("click", () => {
+    const id = b.dataset.star;
+    state.starred[id] = !state.starred[id];
+    saveStore();
+    toast(state.starred[id] ? "Saved to Starred ★" : "Removed from Starred");
+    render();
+  }));
+
+  // Nav
+  const prev = document.getElementById("prevBtn");
+  if (prev) prev.addEventListener("click", () => { if (state.idx > 0) { state.idx--; render(); } });
+  const next = document.getElementById("nextBtn");
+  if (next) next.addEventListener("click", () => { if (state.idx < state.deckItems.length - 1) { state.idx++; render(); } });
+  const fin = document.getElementById("finishBtn");
+  if (fin) fin.addEventListener("click", () => { state.view = "summary"; render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  document.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => { state.idx = parseInt(b.dataset.jump, 10); render(); }));
+
+  // Weak view tabs & clear
+  document.querySelectorAll("[data-wtab]").forEach(b => b.addEventListener("click", () => { state.weakTab = b.dataset.wtab; render(); }));
+  const clr = document.getElementById("clearWeakBtn");
+  if (clr) clr.addEventListener("click", () => {
+    state.weakSpots = {};
+    saveStore();
+    toast("Weak spots cleared");
+    render();
+  });
+}
+
+document.getElementById("arToggleBtn").addEventListener("click", () => {
+  state.showAr = !state.showAr;
+  saveStore();
+  applyThemeAndLang();
+});
+document.getElementById("themeToggleBtn").addEventListener("click", () => {
+  state.dark = !state.dark;
+  saveStore();
+  applyThemeAndLang();
+});
+
+render();
+</script>
+</body>
+</html>
